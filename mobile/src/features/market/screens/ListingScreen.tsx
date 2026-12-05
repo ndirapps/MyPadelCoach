@@ -1,8 +1,8 @@
 // One listing: the five original photos, the approximate 360° view built from them, the facts the seller
 // stated, and either the way to write to the seller or, for the owner, the controls of the listing.
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams, useNavigation } from 'expo-router';
 import { ANGLES, type Angle } from '@/features/market/logic/rackets';
 import { Avatar, Btn, C, Card, Chip, Col, Field, H1, H2, Loading, Notice, Row, Screen, Section, Small, Txt, useDir } from '@/ui/kit';
 import { PhotoStrip, ZoomModal } from '@/features/market/components/Gallery';
@@ -28,6 +28,10 @@ export default function ListingPage() {
   const [mode, setMode] = useState<'photos' | '360'>('photos');
   const [v3Fail, setV3Fail] = useState<string | null>(null);
   const [zoom, setZoom] = useState<Angle | null>(null);
+  // a finger on the 360° view: the screen neither scrolls nor swipes back meanwhile
+  const [holding, setHolding] = useState(false);
+  const navigation = useNavigation();
+  useEffect(() => { navigation.setOptions({ gestureEnabled: !holding }); }, [navigation, holding]);
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [contactErr, setContactErr] = useState<string | null>(null);
@@ -81,7 +85,7 @@ export default function ListingPage() {
   const failText = v3Fail === 'context_lost' ? m.v3.failLost : v3Fail === 'photo_load_failed' || v3Fail === 'load' ? m.v3.failLoad : v3Fail === 'no_webgl' || v3Fail === 'no_canvas' ? m.v3.failDevice : m.v3.failPhotos;
 
   return (
-    <Screen tabs title={name}>
+    <Screen tabs title={name} scrollEnabled={!holding}>
       {l.mine && l.status === 'draft' && <Notice tone="warn">{m.previewBanner}</Notice>}
       {l.status === 'sold' && <Notice tone="warn">{m.soldNote}</Notice>}
 
@@ -95,7 +99,7 @@ export default function ListingPage() {
         </View>
       )}
       {mode === '360' && all5 && !v3Fail
-        ? <Viewer360 listing={l} width={width} onOpenPhoto={setZoom} onUnavailable={setV3Fail} />
+        ? <Viewer360 listing={l} width={width} onOpenPhoto={setZoom} onUnavailable={setV3Fail} onHold={setHolding} />
         : <>{mode === '360' && !!v3Fail && <Notice tone="warn">{failText}</Notice>}<PhotoStrip listing={l} width={width} name={name} onOpen={setZoom} /></>}
 
       <Col gap={4}>

@@ -15,7 +15,11 @@ const THEME = `<style>:root{--navy:${C.ink};--court:${C.accent};--ink:${C.ink};-
 /** The viewer page in the colours of the app. */
 export const themedViewer = (html: string) => html.replace('</head>', `${THEME}</head>`);
 
-export interface Viewer360Props { listing: Listing; width: number; onOpenPhoto: (a: Angle) => void; onUnavailable: (reason: string) => void }
+export interface Viewer360Props {
+  listing: Listing; width: number; onOpenPhoto: (a: Angle) => void; onUnavailable: (reason: string) => void;
+  /** true while a finger is on the racket: the screen around the view should not scroll or swipe meanwhile */
+  onHold?: (holding: boolean) => void;
+}
 
 /** What the page is told: the photos as data: URLs, the stated shape, the strings, the direction. */
 export function useViewerInit(listing: Listing, onUnavailable: (reason: string) => void) {

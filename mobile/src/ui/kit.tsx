@@ -150,16 +150,20 @@ export function Header({ title, right, onBack }: { title: string; right?: ReactN
   );
 }
 
-export interface ScreenProps { children: ReactNode; title?: string; right?: ReactNode; scroll?: boolean; tabs?: boolean; refreshing?: boolean; onRefresh?: () => void; footer?: ReactNode; pad?: boolean; onBack?: () => void }
+export interface ScreenProps {
+  children: ReactNode; title?: string; right?: ReactNode; scroll?: boolean; tabs?: boolean; refreshing?: boolean; onRefresh?: () => void; footer?: ReactNode; pad?: boolean; onBack?: () => void;
+  /** false freezes the scrolling for a moment, e.g. while a finger turns the 360° view. Default true. */
+  scrollEnabled?: boolean;
+}
 /**
  * A screen body. `tabs`: the screen sits above the bottom bar (the bar is laid out below the screen, never over it),
  * so the last item only needs room to breathe; otherwise the screen clears the home indicator itself.
  */
-export function Screen({ children, title, right, scroll = true, tabs, refreshing, onRefresh, footer, pad = true, onBack }: ScreenProps) {
+export function Screen({ children, title, right, scroll = true, tabs, refreshing, onRefresh, footer, pad = true, onBack, scrollEnabled = true }: ScreenProps) {
   const insets = useSafeAreaInsets();
   const bottom = tabs ? 28 : insets.bottom + 28;
   const body = scroll ? (
-    <ScrollView style={{ flex: 1 }} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ padding: pad ? 16 : 0, paddingBottom: footer ? 16 : bottom, gap: 16 }}
+    <ScrollView style={{ flex: 1 }} scrollEnabled={scrollEnabled} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={{ padding: pad ? 16 : 0, paddingBottom: footer ? 16 : bottom, gap: 16 }}
       refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} tintColor={C.accent} colors={[C.accent]} progressBackgroundColor={C.card} /> : undefined}>
       {children}
     </ScrollView>

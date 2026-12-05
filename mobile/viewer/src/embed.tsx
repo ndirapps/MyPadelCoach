@@ -3,6 +3,7 @@
 // member's session and hands them over as data: URLs, so the viewer never needs a web sign-in. Messages:
 //   app -> page   window.__viewer({ urls, shape, s, rtl, reduceMotion })
 //   page -> app   { type: 'boot' } | { type: 'height', h } | { type: 'open', angle } | { type: 'unavailable', reason }
+//                 | { type: 'grab' } | { type: 'release' }   (a finger is on the racket / the last finger lifted)
 import { createRoot } from 'react-dom/client';
 import Viewer, { type ViewerProps } from './Viewer';
 
@@ -20,4 +21,10 @@ const root = createRoot(document.getElementById('root')!);
   root.render(<Viewer urls={i.urls} shape={i.shape} s={i.s} reduceMotion={i.reduceMotion} onOpenPhoto={(angle) => post({ type: 'open', angle })} onUnavailable={(reason) => post({ type: 'unavailable', reason })} />);
 };
 new ResizeObserver(() => post({ type: 'height', h: Math.ceil(document.documentElement.scrollHeight) })).observe(document.body);
+// While a finger is on the racket the app must not scroll or swipe the screen around the view: the page says when a
+// touch starts on the stage and when the last finger lifts. The app freezes and frees its screen accordingly.
+let holding = false;
+const hold = (on: boolean) => { if (on !== holding) { holding = on; post({ type: on ? 'grab' : 'release' }); } };
+document.addEventListener('touchstart', (e) => { if ((e.target as Element | null)?.closest?.('.v3stage')) hold(true); }, { passive: true, capture: true });
+for (const type of ['touchend', 'touchcancel'] as const) document.addEventListener(type, (e) => { if (e.touches.length === 0) hold(false); }, { passive: true, capture: true });
 post({ type: 'boot' });

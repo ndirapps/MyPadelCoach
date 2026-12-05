@@ -14,13 +14,15 @@ const HTML = themedViewer(VIEWER_HTML);
 // the library's class typing does not resolve under this React version; its props type does
 const Web = WebView as unknown as ComponentType<WebViewProps & { ref?: Ref<WebView> }>;
 
-export default function Viewer360({ listing, width, onOpenPhoto, onUnavailable }: Viewer360Props) {
+export default function Viewer360({ listing, width, onOpenPhoto, onUnavailable, onHold }: Viewer360Props) {
   const ref = useRef<WebView>(null);
   const [booted, setBooted] = useState(false);
   const [height, setHeight] = useState(width + 220);
   const init = useViewerInit(listing, onUnavailable);
 
   useEffect(() => { if (booted && init) ref.current?.injectJavaScript(`window.__viewer(${init}); true;`); }, [booted, init]);
+  // a view that goes away while held (switching to photos, leaving the screen) must not leave the screen frozen
+  useEffect(() => () => onHold?.(false), [onHold]);
 
   const onMessage = (e: WebViewMessageEvent) => {
     let m: { type?: string; h?: number; angle?: Angle; reason?: string };
@@ -29,6 +31,8 @@ export default function Viewer360({ listing, width, onOpenPhoto, onUnavailable }
     else if (m.type === 'height' && m.h) setHeight(Math.max(width, Math.min(m.h, width + 900)));
     else if (m.type === 'open' && m.angle) onOpenPhoto(m.angle);
     else if (m.type === 'unavailable') onUnavailable(m.reason ?? 'load');
+    else if (m.type === 'grab') onHold?.(true);
+    else if (m.type === 'release') onHold?.(false);
   };
 
   return (
