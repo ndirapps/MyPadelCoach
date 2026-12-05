@@ -7,6 +7,11 @@ It lists what has to be done before the app can be submitted to the App Store an
 >
 > - **S0 is covered.** The company already has its Apple and Google developer accounts and a D-U-N-S number.
 > - **The backend moves to AWS**, at the lowest cost that works. S1 and the Cloudflare-specific stories (D1, D2, E1) will be rewritten for AWS.
+>   Decided on 6 Dec 2026: the cheapest services throughout, the smallest database that works (not Aurora), and no
+>   Cloudflare account afterwards. Until the port, changes go onto the current Cloudflare backend.
+> - **Video analysis and highlight reels are switched off** in the app (their code is kept). Epic E and story B5 are on hold.
+> - **Feed clips will be cut on the phone** (stages in `mobile/docs/feed-clip-plan.md`), which ends the use of the
+>   media service. The browser version gets the same in story F15.
 >
 > Work started before S1: the mobile app is being restructured on branch `refactor/mobile-standalone`
 > (`mobile/docs/refactor-baseline.md`), and CI now runs on every push (story D3).
@@ -211,6 +216,7 @@ Notes:
 | F14 | Accessibility pass | Mobile production features | Touch targets, labels and contrast meet platform guidance | P2 |
 | G3 | Split oversized screens and remove duplicate upload code | Code structure | One upload module; no screen file over the agreed size | P2 |
 | G4 | Tests for mobile screens and the media job flow | Code structure | Core flows are covered beyond the session client | P2 |
+| F15 | Cut and shrink feed clips in the browser version | Mobile production features | The web build trims on the same timeline screen and uploads only the clip, using the browser's own encoder (WebCodecs) with an MP4 writer; ffmpeg in the browser as fallback. Browser support verified first (sound encoding on Safari and Firefox). Until then the web build accepts videos up to 60 s and uploads them uncut | P2 |
 
 ## Stories by epic
 
@@ -298,6 +304,7 @@ Notes:
 - [ ] **F12** Bring web-only features to the app (BL, P2)
 - [ ] **F13** Replace chat polling with real-time delivery (BL, P2)
 - [ ] **F14** Accessibility pass (BL, P2)
+- [ ] **F15** Cut and shrink feed clips in the browser version (BL, P2)
 
 ### G. Code structure
 
