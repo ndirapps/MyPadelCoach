@@ -5,7 +5,7 @@ import { ApiError, errorText, fill, useApp } from '../../../../lib/app';
 import { Btn, Card, Chip, Field, IconBtn, Loading, Notice, Row, Screen, Small, Txt } from '../../../../ui/kit';
 import { confirm } from '../../../../ui/market';
 import { Counts, Details, ProfileHead, Tag } from '../../../../ui/profileParts';
-import { UserPosts } from '../../../../ui/profilePosts';
+import { UserPosts } from '@/features/feed/components/profilePosts';
 import { ReelPlayer } from '../../../../ui/reel';
 import { config } from '@/core/config';
 import { profileApi, type PublicProfile } from '@/features/profile';

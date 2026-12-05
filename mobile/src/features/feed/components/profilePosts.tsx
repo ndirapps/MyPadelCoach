@@ -4,8 +4,8 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, media, useApp } from '../lib/app';
-import { Btn, C, Empty, H2, Loading, Notice, Txt } from './kit';
+import { errorText, media, useApp } from '@/lib/app';
+import { Btn, C, Empty, H2, Loading, Notice, Txt } from '@/ui/kit';
 import { feedApi, type Post } from '@/features/feed';
 
 export function UserPosts({ username }: { username: string }) {

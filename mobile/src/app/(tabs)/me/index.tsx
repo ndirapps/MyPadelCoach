@@ -4,7 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { fill, useApp } from '../../../lib/app';
 import { Btn, IconBtn, Notice, Row, Screen, Small } from '../../../ui/kit';
 import { Counts, Details, ProfileHead, Tag } from '../../../ui/profileParts';
-import { UserPosts } from '../../../ui/profilePosts';
+import { UserPosts } from '@/features/feed/components/profilePosts';
 import { MyReelSection } from '../../../ui/reel';
 import { config } from '@/core/config';
 
