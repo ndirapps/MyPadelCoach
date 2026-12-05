@@ -5,7 +5,7 @@ import { useFocusEffect } from 'expo-router';
 import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Section, Loading, Notice, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
-import { deviceLabel, Tag } from '@/ui/profileParts';
+import { deviceLabel, Tag } from '@/features/profile/components/profileParts';
 import { authApi, type SessionItem } from '@/features/auth';
 
 export default function Sessions() {

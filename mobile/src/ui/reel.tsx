@@ -9,7 +9,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import { clock } from '@/legacy/client/i18n';
 import { media, useApp } from '../lib/app';
 import { Btn, C, H2, Row, Small, Txt } from './kit';
-import { Tag } from './profileParts';
+import { Tag } from '@/features/profile/components/profileParts';
 import { reelsApi, type MyReel } from '@/features/reels';
 
 function Video({ uri, headers }: { uri: string; headers?: Record<string, string> }) {
