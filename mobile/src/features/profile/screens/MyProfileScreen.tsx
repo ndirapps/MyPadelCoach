@@ -1,15 +1,16 @@
 // My profile: who I am to other members, what they can and cannot see, and the way into editing and settings.
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
-import { fill, useApp } from '@/lib/app';
 import { Btn, IconBtn, Notice, Row, Screen, Small } from '@/ui/kit';
 import { Counts, Details, ProfileHead, Tag } from '@/features/profile/components/profileParts';
 import { UserPosts } from '@/features/feed/components/profilePosts';
 import { MyReelSection } from '@/features/reels/components/reel';
 import { config } from '@/core/config';
+import { fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 export default function MyProfile() {
-  const { who, refresh, x } = useApp();
+  const { x } = useI18n(); const { who, refresh } = useSession();
   const s = x.social;
   const [busy, setBusy] = useState(false);
   const reload = useCallback(async () => { setBusy(true); try { await refresh(); } finally { setBusy(false); } }, [refresh]);

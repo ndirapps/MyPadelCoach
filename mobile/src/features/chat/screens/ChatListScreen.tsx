@@ -4,16 +4,16 @@ import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Count, Empty, H1, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
 import { VenueMark } from '@/features/venues/components/venue';
 import { chatApi, type ConvItem } from '@/features/chat';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export const convTitle = (c: Pick<ConvItem, 'kind' | 'title' | 'peer'>, deleted: string) => (c.kind === 'group' ? c.title : c.peer?.name ?? c.peer?.username ?? deleted);
 
 export default function Chats() {
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const ch = x.chat, v = x.venue;
   const { row } = useDir();
   const [items, setItems] = useState<ConvItem[] | null>(null);

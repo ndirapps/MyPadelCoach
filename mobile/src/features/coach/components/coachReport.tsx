@@ -5,11 +5,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import type { Finding, Role } from '@/features/coach/logic/reportTypes';
-import { SERVER, client, fill, useApp } from '@/lib/app';
 import { Btn, C, Card, Chip, H2, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
 import { clock, Pill, type PillTone } from '@/features/coach/components/coachParts';
 import { ROLE_COLOR } from '@/features/coach/components/coachIdentity';
 import { coachApi, type CalibrationState, type PointRow, type Selection, type VideoDetail } from '@/features/coach';
+import { config } from '@/core/config';
+import { http } from '@/core/services';
+import { fill, useI18n } from '@/core/i18n';
 
 interface Segment { start: number; end: number; key: string }
 
@@ -34,7 +36,7 @@ const PAD_BEFORE = 1.5, PAD_AFTER = 1.0;
 const STATE_COLOR: Record<string, string> = { play: C.accent, uncertain: '#A9ADB3', preparation: '#7FA7C4', ball_collection: '#C9A45C', pause: 'transparent' };
 
 export function ReportView({ detail, reload, onFixIdentity, footer }: { detail: VideoDetail; reload: () => Promise<unknown>; onFixIdentity: () => void; footer?: React.ReactNode }) {
-  const { t, locale } = useApp();
+  const { t, locale } = useI18n();
   const he = locale === 'he';
   const { row } = useDir();
   const win = useWindowDimensions();
@@ -57,9 +59,9 @@ export function ReportView({ detail, reload, onFixIdentity, footer }: { detail: 
     let live = true;
     coachApi.mediaUrls(v.id, ['playback.mp4']).then(async (r) => {
       if (!live) return;
-      const uri = client.url(r.urls['playback.mp4']);
+      const uri = http.url(r.urls['playback.mp4']);
       setSrc(uri);
-      await player.replaceAsync({ uri, headers: client.authHeaders() });
+      await player.replaceAsync({ uri, headers: http.authHeaders() });
     }).catch(() => { if (live) setSrcErr(true); });
     return () => { live = false; };
   }, [v.id, player]);
@@ -102,7 +104,7 @@ export function ReportView({ detail, reload, onFixIdentity, footer }: { detail: 
   const analyzing = v.status === 'analyzing' || (!!report && !report.current) || points.some((p) => p.status === 'pending');
   const range = (s: number, e: number) => `${clock(s)}–${clock(e)}`;
   const playBtn = (label: string, s: Segment, primary = false) => <Btn key={s.key} small kind={primary || seg?.key === s.key ? 'primary' : 'plain'} icon="play" label={label} onPress={() => play(s)} />;
-  const onSite = () => void Linking.openURL(`${SERVER}/#/v/${v.id}`);
+  const onSite = () => void Linking.openURL(`${config.websiteUrl}/#/v/${v.id}`);
   const siteOnly = he ? 'הפעולה הזאת זמינה כרגע באתר, עם אותו חשבון.' : 'For now this is done on the website, with the same account.';
   const openSite = he ? 'פתיחה באתר' : 'Open the website';
 
@@ -307,7 +309,7 @@ export function ReportView({ detail, reload, onFixIdentity, footer }: { detail: 
 }
 
 function FindingCard({ f, active, pointLabel, onPlay }: { f: Finding; active: boolean; pointLabel: string | null; onPlay: (s: Segment) => void }) {
-  const { t } = useApp();
+  const { t } = useI18n();
   const { row } = useDir();
   const [more, setMore] = useState(false);
   const hasMore = !!f.alternative || f.missingEvidence.length > 0;
@@ -350,7 +352,7 @@ type Decision = 'accept' | 'discard' | null;
  * are removed, undecided ones stay proposals and stay unanalysed. Adjusting the boundaries is done on the website.
  */
 function ProposalReview({ videoId, points, activeKey, onPlay, onSaved }: { videoId: string; points: PointRow[]; activeKey: string | null; onPlay: (s: Segment) => void; onSaved: () => unknown }) {
-  const { t } = useApp();
+  const { t } = useI18n();
   const { row } = useDir();
   const [rows, setRows] = useState(() => points.map((p) => ({ id: p.id, start: p.start_s, end: p.end_s, proposal: p.source === 'auto' && p.status === 'unconfirmed', decision: null as Decision })));
   const [err, setErr] = useState<string | null>(null);

@@ -3,7 +3,7 @@
 import { config } from './config';
 import { HttpClient } from './http/HttpClient';
 import { downloadAsDataUrl } from './media/download';
-import { mediaSource } from './media/mediaSource';
+import { mediaSource as mediaSourceOf } from './media/mediaSource';
 import { sessionMode, sessionStore } from './session/sessionPlatform';
 import { UploadService } from './upload/UploadService';
 import { uploadPlatform } from './upload/uploadPlatform';
@@ -15,9 +15,12 @@ export const http = new HttpClient({ base: config.apiBaseUrl, store: sessionStor
 
 export const uploads = new UploadService(http, uploadPlatform);
 
+/** An address the server gave (`/api/market/…/photos/front?r=3`) as an image or video source with the session attached. */
+export const mediaSource = (path: string | null | undefined) => mediaSourceOf(http, path);
+
 export const media = {
   /** An address the server gave, as an image or video source with the session attached. */
-  source: (path: string | null | undefined) => mediaSource(http, path),
+  source: (path: string | null | undefined) => mediaSourceOf(http, path),
   /** A protected picture as a data: URL. */
   dataUrl: (path: string) => downloadAsDataUrl(http, path),
 };

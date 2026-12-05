@@ -8,14 +8,15 @@ import { router } from 'expo-router';
 import { useVideoPlayer, VideoView, type VideoPlayer } from 'expo-video';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { clock } from '@/legacy/client/i18n';
-import { client, errorText, media, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Card, IconBtn, Loading, Notice, Small, Txt, useDir } from '@/ui/kit';
 import { chatApi, type ConvItem } from '@/features/chat';
 import { feedApi, type Post } from '@/features/feed';
 import { safetyApi } from '@/features/safety';
+import { http, mediaSource } from '@/core/services';
+import { errorText, useI18n } from '@/core/i18n';
 
 export { clock };
-export const postLink = (id: string) => `${client.url('/')}#/p/${id}`;
+export const postLink = (id: string) => `${http.url('/')}#/p/${id}`;
 
 /** The player itself. Mounted only for the clip that is playing, so a list of posts holds one player at most. */
 function Player({ uri, headers, autoPlay, onPlayer, ratio }: { uri: string; headers?: Record<string, string>; autoPlay: boolean; onPlayer?: (p: VideoPlayer | null) => void; ratio: number }) {
@@ -29,16 +30,16 @@ function Player({ uri, headers, autoPlay, onPlayer, ratio }: { uri: string; head
  * `always`: the player is mounted from the start (post screen, where comments seek into it).
  */
 export function Clip({ post, playing, onPlay, always, onPlayer }: { post: Post; playing?: boolean; onPlay?: () => void; always?: boolean; onPlayer?: (p: VideoPlayer | null) => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   // tall phone clips are capped so the caption and the actions stay on screen
   const ratio = Math.max(0.7, post.width && post.height ? post.width / post.height : 16 / 9);
-  const src = media(post.clipUrl);
+  const src = mediaSource(post.clipUrl);
   if (!src) return <View style={{ width: '100%', aspectRatio: ratio, backgroundColor: C.sunken, borderRadius: 12 }} />;
   return (
     <View style={{ width: '100%', aspectRatio: ratio, borderRadius: 12, overflow: 'hidden', backgroundColor: C.black }}>
       {always || playing ? <Player uri={src.uri} headers={Platform.OS === 'web' ? undefined : src.headers} autoPlay={!always} onPlayer={onPlayer} ratio={ratio} /> : (
         <Pressable accessibilityRole="button" accessibilityLabel={x.feed.play} onPress={onPlay} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} testID={`play-${post.id}`}>
-          {!!post.posterUrl && <Image source={media(post.posterUrl)} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />}
+          {!!post.posterUrl && <Image source={mediaSource(post.posterUrl)} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />}
           <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: C.scrim, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="play" size={28} color={C.onMedia} style={{ marginLeft: 4 }} />
           </View>
@@ -51,7 +52,7 @@ export function Clip({ post, playing, onPlay, always, onPlayer }: { post: Post; 
 
 /** Author, court, and for the author's own unpublished post its status. */
 export function PostHeader({ post, showStatus }: { post: Post; showStatus?: boolean }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const { row } = useDir();
   return (
     <View style={{ flexDirection: row, alignItems: 'center', gap: 10 }}>
@@ -72,7 +73,7 @@ export function PostHeader({ post, showStatus }: { post: Post; showStatus?: bool
 }
 
 export function LikeBtn({ post, onChange }: { post: Post; onChange: (p: Post) => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const toggle = async () => {
     const want = !post.liked;
     onChange({ ...post, liked: want, likes: post.likes + (want ? 1 : -1) }); // optimistic; corrected by the answer
@@ -89,7 +90,7 @@ export function LikeBtn({ post, onChange }: { post: Post; onChange: (p: Post) =>
 
 /** Reasons to report a post or a comment. Sends on the tap of a reason. */
 export function ReportBox({ type, id, onDone }: { type: 'post' | 'comment'; id: string; onDone: (sent: boolean) => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const { row } = useDir();
   const [sent, setSent] = useState(false);
   const send = async (reason: string) => { await safetyApi.flag(type, id, reason).catch(() => undefined); setSent(true); };
@@ -107,7 +108,7 @@ export function ReportBox({ type, id, onDone }: { type: 'post' | 'comment'; id: 
 
 /** Pick one of the member's active conversations and send the clip there. */
 export function ShareSheet({ postId, onClose }: { postId: string | null; onClose: () => void }) {
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const { row } = useDir();
   const insets = useSafeAreaInsets();
   const [items, setItems] = useState<ConvItem[] | null>(null);

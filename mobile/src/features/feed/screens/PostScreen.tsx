@@ -5,15 +5,16 @@ import { Pressable, ScrollView, Share, Switch, TextInput, View } from 'react-nat
 import * as Clipboard from 'expo-clipboard';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import type { VideoPlayer } from 'expo-video';
-import { ApiError, errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Card, Field, H2, IconBtn, Loading, Notice, Row, Screen, Section, Small, Txt, useDir } from '@/ui/kit';
 import { Clip, LikeBtn, PostHeader, ReportBox, ShareSheet, clock, postLink } from '@/features/feed/components/feedPost';
 import { confirm } from '@/ui/confirm';
 import { feedApi, type Comment, type Post } from '@/features/feed';
+import { ApiError } from '@/core/http/ApiError';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function PostScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const { row, rtl } = useDir();
   const [post, setPost] = useState<Post | null>(null);
   const [err, setErr] = useState<string | null>(null);

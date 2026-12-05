@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, Chip, Col, Field, H1, Notice, Row, Screen, Small, Txt } from '@/ui/kit';
 import { BrandName, Emblem } from '@/ui/brand';
 import { authApi } from '@/features/auth';
+import { errorText, fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 export default function SignIn() {
-  const { who, setWho, signOut, t, x, locale, setLocale } = useApp();
+  const { t, x, locale, setLocale } = useI18n(); const { who, setWho, signOut } = useSession();
   const insets = useSafeAreaInsets();
   const s = x.sign;
   const [mode, setMode] = useState<'login' | 'register' | 'recover'>('login');

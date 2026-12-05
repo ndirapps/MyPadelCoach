@@ -2,14 +2,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Share, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Card, H2, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { Pill } from '@/features/coach/components/coachParts';
 import { coachApi, type ShareItem } from '@/features/coach';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export function SharePanel({ videoId }: { videoId: string }) {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const sh = x.share;
   const { row } = useDir();
   const [shares, setShares] = useState<ShareItem[]>([]);

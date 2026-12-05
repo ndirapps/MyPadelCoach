@@ -1,12 +1,14 @@
 // Sign-in details: the address I sign in with, and changing the password. Changing the address is done on the website.
 import { useState } from 'react';
 import * as Linking from 'expo-linking';
-import { errorText, SERVER, useApp } from '@/lib/app';
 import { Btn, Section, Field, Notice, Screen, Small, Txt } from '@/ui/kit';
 import { authApi } from '@/features/auth';
+import { errorText, useI18n } from '@/core/i18n';
+import { config } from '@/core/config';
+import { useSession } from '@/features/auth/session';
 
 export default function Account() {
-  const { who, t, x } = useApp();
+  const { t, x } = useI18n(); const { who } = useSession();
   const [cur, setCur] = useState('');
   const [next, setNext] = useState('');
   const [busy, setBusy] = useState(false);
@@ -21,7 +23,7 @@ export default function Account() {
       <Section>
         <Small>{x.sign.loginEmail}</Small>
         <Txt weight="700" ltr selectable>{who.email ?? ''}</Txt>
-        <Btn small icon="open-outline" label={x.sign.changeEmailDo} onPress={() => void Linking.openURL(`${SERVER}/#/settings/account`).catch(() => undefined)} />
+        <Btn small icon="open-outline" label={x.sign.changeEmailDo} onPress={() => void Linking.openURL(`${config.websiteUrl}/#/settings/account`).catch(() => undefined)} />
       </Section>
       <Section>
         <Field label={x.auth.currentPassword} value={cur} onChangeText={setCur} secureTextEntry autoCapitalize="none" autoCorrect={false} autoComplete="current-password" textContentType="password" ltr />

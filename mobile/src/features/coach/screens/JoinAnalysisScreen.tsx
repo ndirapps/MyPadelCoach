@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Clipboard from 'expo-clipboard';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, Section, Field, Notice, Screen, Txt } from '@/ui/kit';
 import { coachApi } from '@/features/coach';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 type Invite = Awaited<ReturnType<typeof coachApi.invite>>;
 /** The token of an invitation, from a whole link (…/#/join/<token>) or from the token alone. */
@@ -12,7 +12,7 @@ const tokenOf = (s: string) => (/join\/([A-Za-z0-9_-]{8,})/.exec(s)?.[1] ?? (/^[
 
 export default function Join() {
   const p = useLocalSearchParams<{ token?: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const sh = x.share;
   const [text, setText] = useState(p.token ?? '');
   const [inv, setInv] = useState<Invite | null>(null);

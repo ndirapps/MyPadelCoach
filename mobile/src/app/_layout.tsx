@@ -2,14 +2,16 @@ import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { AppProvider, useApp } from '../lib/app';
 import { C, Btn, Txt } from '../ui/kit';
 import { Emblem } from '../ui/brand';
+import { AppProvider } from '@/shell/AppProvider';
+import { useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 function Routes() {
-  const { who, refresh, t } = useApp();
+  const { t } = useI18n(); const { who, refresh } = useSession();
   useEffect(() => { if (who.state !== 'loading') SplashScreen.hide(); }, [who.state]);
   if (who.state === 'loading') return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   if (who.state === 'offline') {

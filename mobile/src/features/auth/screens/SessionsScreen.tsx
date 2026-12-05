@@ -2,14 +2,14 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Section, Loading, Notice, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { deviceLabel, Tag } from '@/features/profile/components/profileParts';
 import { authApi, type SessionItem } from '@/features/auth';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function Sessions() {
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const s = x.settings;
   const { row } = useDir();
   const [list, setList] = useState<SessionItem[] | null>(null);

@@ -1,11 +1,11 @@
 // A match video on its way to the server, with the server's resumable multipart protocol: the server names the
 // part size, parts are recorded server-side, so an interrupted upload continues when the same file is chosen
 // again. Sending the parts (retries, progress, cancelling, phone or browser) is core/upload's UploadService.
-import { uploads } from '@/core/services';
+import { deviceStore, uploads } from '@/core/services';
 import type { Canceller } from '@/core/upload';
-import { ApiError, kv } from '@/lib/app';
 import { coachApi, type Mode } from '@/features/coach';
 import type { PickedVideo } from '@/core/media/videos';
+import { ApiError } from '@/core/http/ApiError';
 
 const KEY = 'vibora.uploads';
 
@@ -13,10 +13,10 @@ const KEY = 'vibora.uploads';
 type Pending = Record<string, { videoId: string; at: number }>;
 // the library hands out a new temporary name on every pick, so the file is recognised by its length and duration
 const fingerprint = (v: PickedVideo) => `${v.size}:${v.duration === null ? v.name : Math.round(v.duration * 10)}`;
-async function loadPending(): Promise<Pending> { try { return JSON.parse((await kv.get(KEY)) || '{}') as Pending; } catch { return {}; } }
+async function loadPending(): Promise<Pending> { try { return JSON.parse((await deviceStore.get(KEY)) || '{}') as Pending; } catch { return {}; } }
 async function savePending(p: Pending) {
   const keep = Object.entries(p).sort((a, b) => b[1].at - a[1].at).slice(0, 6);
-  await kv.set(KEY, keep.length ? JSON.stringify(Object.fromEntries(keep)) : null);
+  await deviceStore.set(KEY, keep.length ? JSON.stringify(Object.fromEntries(keep)) : null);
 }
 async function forget(v: PickedVideo) { const p = await loadPending(); delete p[fingerprint(v)]; await savePending(p); }
 /** Video id of an unfinished upload of this file, if this device remembers one. */

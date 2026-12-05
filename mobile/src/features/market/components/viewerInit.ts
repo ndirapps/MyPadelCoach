@@ -2,10 +2,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { ANGLES, type Angle } from '@/features/market/logic/rackets';
-import { useApp } from '@/lib/app';
 import { dataUrl } from '@/core/media/photos';
 import { C } from '@/ui/kit';
 import type { Listing } from '@/features/market';
+import { useI18n } from '@/core/i18n';
 
 // The bundled page is built by the website (web/scripts/build-viewer-embed.mjs) with its own colours. The app lays its
 // palette over them: the same custom properties and the few fixed colours, set again after the page's own rules.
@@ -19,7 +19,7 @@ export interface Viewer360Props { listing: Listing; width: number; onOpenPhoto: 
 
 /** What the page is told: the photos as data: URLs, the stated shape, the strings, the direction. */
 export function useViewerInit(listing: Listing, onUnavailable: (reason: string) => void) {
-  const { x, rtl } = useApp();
+  const { x, rtl } = useI18n();
   const [urls, setUrls] = useState<Record<Angle, string> | null>(null);
   const key = ANGLES.map((a) => listing.photos[a]).join('|');
   useEffect(() => {

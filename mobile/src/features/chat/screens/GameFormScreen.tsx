@@ -5,15 +5,15 @@ import { Pressable, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { israelToUtc, utcToIsrael } from '@/core/i18n/israelTime';
 import { GAME_LEVELS } from '@/features/venues/logic/venue';
-import { errorText, fill, useApp } from '@/lib/app';
 import { LOCAL } from '@/core/i18n/appStrings';
 import { Btn, C, Section, Chip, Field, Notice, Row, Screen, Txt } from '@/ui/kit';
 import { chatApi } from '@/features/chat';
 import { venuesApi, type Court } from '@/features/venues';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function GameForm() {
   const p = useLocalSearchParams<{ conv: string; game?: string; courtId?: string; courtName?: string; at?: string; capacity?: string; note?: string; venue?: string; courtNo?: string; level?: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const g = x.game, v = x.venue;
   /** the name of the venue whose community this is; then the place is fixed */
   const venue = p.venue || null;

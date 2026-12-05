@@ -4,7 +4,6 @@ import { useCallback, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ANGLES, type Angle } from '@/features/market/logic/rackets';
-import { ApiError, errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Card, Chip, Col, Field, H1, H2, Loading, Notice, Row, Screen, Section, Small, Txt, useDir } from '@/ui/kit';
 import { PhotoStrip, ZoomModal } from '@/features/market/components/Gallery';
 import Viewer360 from '@/features/market/components/Viewer360';
@@ -13,10 +12,12 @@ import { confirm } from '@/ui/confirm';
 import { chatApi } from '@/features/chat';
 import { marketApi, type Listing } from '@/features/market';
 import { safetyApi } from '@/features/safety';
+import { ApiError } from '@/core/http/ApiError';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function ListingPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const { row } = useDir();
   const m = x.market;
   const { width: win } = useWindowDimensions();

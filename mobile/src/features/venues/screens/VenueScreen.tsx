@@ -2,14 +2,14 @@
 // and the way in. Messages and member names are not available here; the server gives them to members only.
 import { useCallback, useState } from 'react';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { errorText, useApp } from '@/lib/app';
 import { Btn, Card, H1, Loading, Notice, Row, Screen, Small } from '@/ui/kit';
 import { VenueActions, VenueDetails, VenueMark, VenueReport, communityLine } from '@/features/venues/components/venue';
 import { venuesApi, type Venue, type VenueCommunity } from '@/features/venues';
+import { errorText, useI18n } from '@/core/i18n';
 
 export default function VenuePage() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const v = x.venue;
   const [venue, setVenue] = useState<(Venue & { community: VenueCommunity }) | null>(null);
   const [err, setErr] = useState<string | null>(null);

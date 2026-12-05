@@ -3,11 +3,8 @@
 Copied from `web/src` on 5 Dec 2026 (commit `be57220`) so that the app no longer imports from the
 website. The layout mirrors the original (`client/`, `shared/`) so the files work unchanged.
 
-The files are identical to their originals, except:
-
-- `shared/court.ts` keeps only the two types the analysis feature uses.
-- `client/api.ts` is gone (phase 3): its calls and types now live in `src/features/<name>/`, one API class
-  per feature. `client/slots.ts` takes its types from `features/coach`.
+What is left are the text dictionaries (`client/i18n.ts`, `client/strings*.ts`), unchanged. Everything
+else that was copied here now lives in `core/` or `features/` (phases 3 and 4).
 
 This folder is emptied during the restructure: its contents move into `core/` and `features/`
 (phases 3 to 5). Do not add new code here, and do not import new things from it.

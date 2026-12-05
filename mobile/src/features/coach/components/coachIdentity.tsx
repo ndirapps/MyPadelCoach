@@ -7,10 +7,11 @@ import { router } from 'expo-router';
 import type { Identity, Role } from '@/features/coach/logic/reportTypes';
 import { autoTeam, together, type Assign } from '@/features/coach/logic/teamFill';
 import { identityOfEntries, isCandidate, pickableTracks, playerEntries } from '@/features/coach/logic/slots';
-import { client, fill, useApp } from '@/lib/app';
 import { Btn, C, Card, Chip, H2, Loading, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
 import { clock } from '@/features/coach/components/coachParts';
 import { coachApi, type Selection, type SelectionTrack } from '@/features/coach';
+import { http } from '@/core/services';
+import { fill, useI18n } from '@/core/i18n';
 
 const ROLES: Role[] = ['me', 'partner', 'opp1', 'opp2'];
 // Marks drawn over the video frame, always on black with black lettering: light tints, readable on footage.
@@ -38,7 +39,7 @@ function autoOpponents(tracks: SelectionTrack[], a: Assign): Assign {
 }
 
 export function IdentityPicker({ videoId, initial, width, onDone, onCancel }: { videoId: string; initial: Identity | null; width: number; onDone: () => void; onCancel?: () => void }) {
-  const { t } = useApp();
+  const { t } = useI18n();
   const { row } = useDir();
   const [sel, setSel] = useState<Selection | null>(null);
   const [urls, setUrls] = useState<Record<string, string>>({});
@@ -88,7 +89,7 @@ export function IdentityPicker({ videoId, initial, width, onDone, onCancel }: { 
   if (!sel) return err ? <Notice tone="error">{err}</Notice> : <Loading label={t.loading} />;
   const W = sel.video.width || 16, H = sel.video.height || 9;
   const k = width / W, fh = (width * H) / W;
-  const src = (file: string | undefined) => (file && urls[file] ? { uri: client.url(urls[file]), headers: client.authHeaders() } : null);
+  const src = (file: string | undefined) => (file && urls[file] ? { uri: http.url(urls[file]), headers: http.authHeaders() } : null);
   const kf = sel.keyframes[frame];
 
   if (!tracks.length) return (

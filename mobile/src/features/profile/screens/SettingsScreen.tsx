@@ -3,17 +3,19 @@ import { useState } from 'react';
 import { Switch, View } from 'react-native';
 import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
-import { errorText, SERVER, useApp } from '@/lib/app';
 import { Btn, C, Chip, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { Group, LinkRow } from '@/features/profile/components/profileParts';
 import { profileApi, type LegalDoc } from '@/features/profile';
+import { errorText, useI18n } from '@/core/i18n';
+import { config } from '@/core/config';
+import { useSession } from '@/features/auth/session';
 
 const DOCS: LegalDoc[] = ['terms', 'privacy', 'community', 'accessibility'];
-const site = (hash: string) => void Linking.openURL(`${SERVER}/#/${hash}`).catch(() => undefined);
+const site = (hash: string) => void Linking.openURL(`${config.websiteUrl}/#/${hash}`).catch(() => undefined);
 
 export default function Settings() {
-  const { who, refresh, signOut, locale, setLocale, t, x } = useApp();
+  const { locale, setLocale, t, x } = useI18n(); const { who, refresh, signOut } = useSession();
   const s = x.settings;
   const { row } = useDir();
   const [busy, setBusy] = useState(false);

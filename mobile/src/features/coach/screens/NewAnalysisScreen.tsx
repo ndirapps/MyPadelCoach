@@ -2,19 +2,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router } from 'expo-router';
-import { ApiError, useApp } from '@/lib/app';
 import { pendingUploadFor, uploadVideo } from '@/features/coach/logic/videoUpload';
 import { pickVideo, validateVideo, type PickedVideo } from '@/core/media/videos';
 import { cancel, canceller, Cancelled, type Canceller } from '@/core/upload';
 import { Btn, C, Card, Chip, H2, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { Bar, clock, mb } from '@/features/coach/components/coachParts';
 import { coachApi, type Mode } from '@/features/coach';
+import { ApiError } from '@/core/http/ApiError';
+import { useI18n } from '@/core/i18n';
 
 const MODES: Mode[] = ['bad', 'good', 'open', 'points', 'match'];
 const FOCUS = ['positioning', 'recovery', 'coordination', 'footwork'] as const;
 
 export default function NewAnalysis() {
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const { row } = useDir();
   const [file, setFile] = useState<PickedVideo | null>(null);
   const [resume, setResume] = useState(false);

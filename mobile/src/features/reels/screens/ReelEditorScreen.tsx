@@ -6,7 +6,6 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { REEL } from '@/features/reels/logic/reel';
-import { errorText, fill, useApp } from '@/lib/app';
 import { STEP, editProblem, fromOffer, isUncertain, moveSeg, offers, stamp, totalSeconds, trimSeg, type Offer } from '@/features/reels/logic/reelEdit';
 import { LOCAL } from '@/core/i18n/appStrings';
 import { REEL_MAX_BYTES, uploadReelSource } from '@/features/reels/logic/reelUpload';
@@ -19,6 +18,7 @@ import { ReelPlayer } from '@/features/reels/components/reel';
 import { reelsApi, type MyReel, type ReelSeg, type ReelVideo } from '@/features/reels';
 import { config } from '@/core/config';
 import { Unavailable } from '@/ui/Unavailable';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 const step = { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, alignItems: 'center' as const, justifyContent: 'center' as const };
 
@@ -28,7 +28,7 @@ export default function ReelRoute() {
 }
 
 function ReelEditor() {
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const r = x.reel;
   const loc = LOCAL[locale].reel;
   const { row } = useDir();

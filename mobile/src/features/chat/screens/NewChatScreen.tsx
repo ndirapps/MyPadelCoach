@@ -1,13 +1,13 @@
 // Start a direct conversation (the first message is sent as a request) or create a group.
 import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, Section, Chip, Field, Notice, Row, Screen, Small } from '@/ui/kit';
 import { chatApi } from '@/features/chat';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function NewChat() {
   const params = useLocalSearchParams<{ to?: string }>();
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const ch = x.chat;
   const [kind, setKind] = useState<'direct' | 'group'>('direct');
   const [username, setUsername] = useState(params.to ?? '');

@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useApp } from '@/lib/app';
 import { Avatar, C, Count, Small, Txt, useDir } from '@/ui/kit';
 import type { Me, PublicProfile } from '@/features/profile';
+import { useI18n } from '@/core/i18n';
 
 export const fmtLevel = (level: number) => level.toFixed(1);
 export const names = (s: string) => s.split(/[\s,]+/).map((v) => v.replace(/^@/, '')).filter(Boolean);
@@ -30,7 +30,7 @@ export function Tag({ children, icon }: { children: ReactNode; icon?: keyof type
 }
 
 export function LevelBadge({ level }: { level: number }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const { row } = useDir();
   const band = (x.level.bands as Record<string, string>)[String(Math.min(7, Math.max(1, Math.floor(level))))];
   return (
@@ -59,7 +59,7 @@ export function ProfileHead({ name, username, avatarUrl, tags }: { name: string 
 
 /** Posts, followers, following. The two lists open only when the viewer may see them. */
 export function Counts({ username, counts, links }: { username: string; counts: { followers: number; following: number; posts: number }; links: boolean }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const { row } = useDir();
   const cell = (n: number, label: string, kind?: 'followers' | 'following') => {
     const inner = <><Txt size={19} weight="800" center num>{n}</Txt><Small center>{label}</Small></>;
@@ -78,7 +78,7 @@ export function Counts({ username, counts, links }: { username: string; counts: 
 
 /** The detail fields of a profile. `vis` (my own profile only) marks what other members cannot see. */
 export function Details({ p, vis }: { p: Me | PublicProfile; vis?: Record<string, boolean> }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const pr = x.profile;
   const { row } = useDir();
   const hid = (k: string) => (vis ? !vis[k] : false);

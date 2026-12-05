@@ -4,12 +4,13 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, media, useApp } from '@/lib/app';
 import { Btn, C, Empty, H2, Loading, Notice, Txt } from '@/ui/kit';
 import { feedApi, type Post } from '@/features/feed';
+import { errorText, useI18n } from '@/core/i18n';
+import { mediaSource } from '@/core/services';
 
 export function UserPosts({ username }: { username: string }) {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const s = x.social;
   const { width } = useWindowDimensions();
   const [posts, setPosts] = useState<Post[] | null>(null);
@@ -33,7 +34,7 @@ export function UserPosts({ username }: { username: string }) {
       {!posts && !err ? <Loading label={t.loading} /> : posts && posts.length === 0 ? <Empty>{s.noPosts}</Empty> : posts && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {posts.map((p) => {
-            const src = media(p.posterUrl);
+            const src = mediaSource(p.posterUrl);
             return (
               <Pressable key={p.id} accessibilityRole="button" accessibilityLabel={p.caption || s.postsTitle} testID="user-post" onPress={() => router.push(`/feed/post/${p.id}`)}
                 style={({ pressed }) => [{ width: cell, height: cell * 1.3, borderRadius: 8, overflow: 'hidden', backgroundColor: C.black, alignItems: 'center', justifyContent: 'center' }, pressed && { opacity: 0.7 }]}>

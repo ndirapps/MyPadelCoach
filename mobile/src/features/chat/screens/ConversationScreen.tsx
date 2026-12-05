@@ -6,7 +6,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { utcToIsrael } from '@/core/i18n/israelTime';
-import { errorText, fill, media, useApp } from '@/lib/app';
 import { LOCAL } from '@/core/i18n/appStrings';
 import { Btn, C, Card, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { price } from '@/features/market/components/market';
@@ -15,12 +14,14 @@ import { VenueActions, VenueDetails, VenueReport, membersText } from '@/features
 import { convTitle } from '@/features/chat/screens/ChatListScreen';
 import { chatApi, type ConvInfo, type Game, type Msg } from '@/features/chat';
 import { venuesApi } from '@/features/venues';
+import { errorText, fill, useI18n } from '@/core/i18n';
+import { mediaSource } from '@/core/services';
 
 export const gameWhen = (ms: number) => { const s = utcToIsrael(ms); return `${s.slice(8, 10)}/${s.slice(5, 7)} ${s.slice(11)}`; };
 
 export default function Conversation() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const ch = x.chat, g = x.game, v = x.venue;
   const { row, rtl } = useDir();
   const [info, setInfo] = useState<ConvInfo | null>(null);
@@ -143,14 +144,14 @@ export default function Conversation() {
           <View style={{ backgroundColor: mine ? C.accent : C.card, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, gap: 8, borderWidth: mine ? 0 : 1, borderColor: C.line }}>
             {m.post && (m.post.unavailable ? <Txt size={14} tone={mine ? 'onAccent' : 'muted'}>{ch.postGone}</Txt> : (
               <Pressable accessibilityRole="button" accessibilityLabel={ch.openPost} onPress={() => router.push(`/feed/post/${m.post?.id}`)} style={{ gap: 6 }}>
-                {!!m.post.posterUrl && <Image source={media(m.post.posterUrl)} style={{ width: 200, height: 130, borderRadius: 8, backgroundColor: C.black }} contentFit="cover" />}
+                {!!m.post.posterUrl && <Image source={mediaSource(m.post.posterUrl)} style={{ width: 200, height: 130, borderRadius: 8, backgroundColor: C.black }} contentFit="cover" />}
                 <Txt size={13.5} tone={mine ? 'onAccent' : 'muted'}>{fill(ch.by, { name: m.post.author ?? deleted })}</Txt>
                 {!!m.post.caption && <Txt size={14.5} tone={mine ? 'onAccent' : 'ink'} numberOfLines={2}>{m.post.caption}</Txt>}
               </Pressable>
             ))}
             {m.listing && (m.listing.unavailable ? <Txt size={14} tone={mine ? 'onAccent' : 'muted'}>{x.market.notFound}</Txt> : (
               <Pressable accessibilityRole="button" onPress={() => router.push(`/market/${(m.listing as { id: string }).id}`)} style={{ flexDirection: row, gap: 10, alignItems: 'center' }}>
-                {!!m.listing.photoUrl && <Image source={media(m.listing.photoUrl)} style={{ width: 56, height: 56, borderRadius: 8, backgroundColor: C.sunken }} contentFit="cover" />}
+                {!!m.listing.photoUrl && <Image source={mediaSource(m.listing.photoUrl)} style={{ width: 56, height: 56, borderRadius: 8, backgroundColor: C.sunken }} contentFit="cover" />}
                 <View style={{ gap: 2, flexShrink: 1 }}>
                   <Txt weight="700" tone={mine ? 'onAccent' : 'ink'} numberOfLines={1}>{`${m.listing.brand} ${m.listing.model}`.trim()}</Txt>
                   {m.listing.priceIls !== null && <Txt size={14} tone={mine ? 'onAccent' : 'ink'} weight="700" num>{price(m.listing.priceIls, '')}</Txt>}

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { XDICTS } from '../src/legacy/client/strings';
-import { TAB_ORDER, barRow, visibleTabs, visualOrder } from '../src/lib/tabs';
+import { TAB_ORDER, barRow, visibleTabs, visualOrder } from '../src/shell/tabs';
 
 test('in Hebrew the bar reads from the right edge: second hand, my coach, add, feed, chat', () => {
   assert.equal(barRow(true), 'row-reverse');

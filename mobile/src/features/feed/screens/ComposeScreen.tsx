@@ -6,11 +6,11 @@ import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Section, Chip, Field, H2, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { FEED_MAX_FILE, clock } from '@/features/feed/components/feedPost';
 import { feedApi } from '@/features/feed';
 import { venuesApi, type Court } from '@/features/venues';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 const CLIP_MIN_S = 2;
 const CLIP_MAX_S = 60;
@@ -25,7 +25,7 @@ const problem = (r: Range): 'long' | 'short' | null => (r.end - r.start > CLIP_M
 
 /** Preview with start and end set from the playback position. The preview of the selection never plays past its end. */
 function Trim({ uri, hint, value, onChange }: { uri: string; hint: number; value: Range; onChange: (r: Range) => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const { row } = useDir();
   const c = x.compose;
   const [dur, setDur] = useState(0);
@@ -78,7 +78,7 @@ function Trim({ uri, hint, value, onChange }: { uri: string; hint: number; value
 const st = { step: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: C.line, backgroundColor: C.card, alignItems: 'center' as const, justifyContent: 'center' as const } };
 
 export default function Compose() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const c = x.compose;
   const [file, setFile] = useState<Picked | null>(null);
   const [range, setRange] = useState<Range>({ start: 0, end: 0 });

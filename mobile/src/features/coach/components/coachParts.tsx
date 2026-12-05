@@ -1,9 +1,9 @@
 // Small pieces shared by the My Coach screens: the one-word state of an analysis, pills, the clock, a progress bar.
 import { View } from 'react-native';
 import type { XStrings } from '@/legacy/client/strings';
-import { fill } from '@/lib/app';
 import { C, Txt } from '@/ui/kit';
 import type { VideoListItem } from '@/features/coach';
+import { fill } from '@/core/i18n';
 
 export const clock = (t: number) => { const s = Math.max(0, Math.floor(t)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
 export const mb = (n: number) => (n / 1024 / 1024).toFixed(n > 1024 ** 3 ? 0 : 1);

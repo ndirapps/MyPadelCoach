@@ -29,16 +29,16 @@ back to `error` once its count reaches zero. Do not add new cases.
 
 | Rule | Count | What it means | Where |
 |---|---|---|---|
-| `react-hooks/refs` | 17 | A ref is read or written while rendering | `coach/[id]`, `coach/index`, `feed/post/[id]`, `me/reel`, `upload` (6), `ui/coachReport`, `ui/reel` (4), `viewer/Viewer` (2) |
-| `react-hooks/set-state-in-effect` | 12 | State is set directly at the start of an effect, causing an extra render | `chat/[id]`, `coach/join`, `feed/compose`, `feed/index`, `feed/post/[id]`, `me/reel`, `sign-in`, `lib/app`, `ui/Gallery`, `ui/feedPost`, `ui/viewerInit`, `viewer/Viewer` |
-| `react-hooks/exhaustive-deps` | 7 | An effect does not list everything it uses, so it can run with stale values | `coach/join`, `market/edit/[id]`, `market/index`, `sign-in`, `ui/Gallery`, `ui/viewerInit`, `viewer/Viewer` |
-| `react-hooks/immutability` | 4 | A value is changed after React received it | `feed/compose` (2), `ui/coachReport` (2) |
-| `react-hooks/purity` | 2 | Rendering calls something impure, such as the current time | `chat/[id]`, `chat/game` |
+| `react-hooks/refs` | 17 | A ref is read or written while rendering | `features/coach/components/coachReport`, `features/coach/screens/AnalysesScreen`, `features/coach/screens/AnalysisScreen`, `features/feed/screens/PostScreen`, `features/reels/components/reel` (4), `features/reels/screens/ReelEditorScreen`, `shell/CreateSheet` (6), `viewer/src/Viewer` (2) |
+| `react-hooks/set-state-in-effect` | 12 | State is set directly at the start of an effect, causing an extra render | `features/auth/screens/SignInScreen`, `features/auth/session`, `features/chat/screens/ConversationScreen`, `features/coach/screens/JoinAnalysisScreen`, `features/feed/components/feedPost`, `features/feed/screens/ComposeScreen`, `features/feed/screens/FeedScreen`, `features/feed/screens/PostScreen`, `features/market/components/Gallery`, `features/market/components/viewerInit`, `features/reels/screens/ReelEditorScreen`, `viewer/src/Viewer` |
+| `react-hooks/exhaustive-deps` | 7 | An effect does not list everything it uses, so it can run with stale values | `features/auth/screens/SignInScreen`, `features/coach/screens/JoinAnalysisScreen`, `features/market/components/Gallery`, `features/market/components/viewerInit`, `features/market/screens/ListingEditScreen`, `features/market/screens/MarketScreen`, `viewer/src/Viewer` |
+| `react-hooks/immutability` | 4 | A value is changed after React received it | `features/coach/components/coachReport` (2), `features/feed/screens/ComposeScreen` (2) |
+| `react-hooks/purity` | 2 | Rendering calls something impure, such as the current time | `features/chat/screens/ConversationScreen`, `features/chat/screens/GameFormScreen` |
 
-Paths are under `src/app/(tabs)/` unless they start with `ui/` or `lib/` (under `src/`) or `viewer/`.
-The four `viewer/Viewer` cases arrived with the viewer source in phase 1; they were already in it. Several of these are the
-same bugs found in the code review (stale polling in the coach report, the market search effect),
-so they will be fixed where the restructure rewrites those screens, not in phase 0.
+Paths are under `src/` unless they start with `viewer/`. They moved with their files in phase 4a; the
+cases themselves are unchanged since phase 0 (the four `viewer/src/Viewer` ones arrived with the viewer in phase 1).
+Several are bugs found in the code review (stale polling in the coach report, the market search effect).
+They are fixed in phase 4b, where each feature's screens get their data hooks.
 
 Fixed in phase 0, with no change in behaviour: an unused import in `chat/game.tsx`, and an explicit
 `Buffer` import in `brand/generate.mjs`.

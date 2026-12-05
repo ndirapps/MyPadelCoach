@@ -1,7 +1,6 @@
 // Another member's profile: follow, message, their clips; block and report under "more".
 import { useCallback, useState } from 'react';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { ApiError, errorText, fill, useApp } from '@/lib/app';
 import { Btn, Card, Chip, Field, IconBtn, Loading, Notice, Row, Screen, Small, Txt } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { Counts, Details, ProfileHead, Tag } from '@/features/profile/components/profileParts';
@@ -10,12 +9,15 @@ import { ReelPlayer } from '@/features/reels/components/reel';
 import { config } from '@/core/config';
 import { profileApi, type PublicProfile } from '@/features/profile';
 import { safetyApi, type ReportReason } from '@/features/safety';
+import { ApiError } from '@/core/http/ApiError';
+import { errorText, fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 const REASONS: ReportReason[] = ['abuse', 'privacy', 'spam', 'other'];
 
 export default function UserPage() {
   const { username } = useLocalSearchParams<{ username: string }>();
-  const { who, t, x } = useApp();
+  const { t, x } = useI18n(); const { who } = useSession();
   const s = x.social;
   const [p, setP] = useState<PublicProfile | null>(null);
   const [err, setErr] = useState<{ text: string; gone: boolean } | null>(null);

@@ -2,7 +2,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { ApiError, fill, useApp } from '@/lib/app';
 import { Btn, Card, H2, IconBtn, Loading, Notice, Screen, Small, Txt } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { Bar } from '@/features/coach/components/coachParts';
@@ -10,10 +9,12 @@ import { IdentityPicker } from '@/features/coach/components/coachIdentity';
 import { ReportView } from '@/features/coach/components/coachReport';
 import { SharePanel } from '@/features/coach/components/coachShare';
 import { coachApi, type VideoDetail } from '@/features/coach';
+import { ApiError } from '@/core/http/ApiError';
+import { fill, useI18n } from '@/core/i18n';
 
 export default function VideoPage() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const { width } = useWindowDimensions();
   const [d, setD] = useState<VideoDetail | null>(null);
   const [err, setErr] = useState<string | null>(null);

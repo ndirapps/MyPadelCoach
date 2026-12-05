@@ -8,23 +8,23 @@ import * as Linking from 'expo-linking';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { utcToIsrael } from '@/core/i18n/israelTime';
 import { formatPhone } from '@/features/venues/logic/venue';
-import { errorText, fill, useApp } from '@/lib/app';
 import { LOCAL } from '@/core/i18n/appStrings';
 import { bookingAction, navOptions, openFirst } from '@/features/venues/logic/venueLinks';
 import { Btn, C, Chip, Field, Section, IconBtn, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
 import { venuesApi, type Venue, type VenueCommunity, type VenueDetailKey, type VenueReportField } from '@/features/venues';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 const REPORT_FIELDS: VenueReportField[] = ['phone', 'address', 'booking', 'website', 'closed', 'other'];
 const day = (ms: number) => { const s = utcToIsrael(ms); return `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(0, 4)}`; };
 
-type V = ReturnType<typeof useApp>['x']['venue'];
+type V = ReturnType<typeof useI18n>['x']['venue'];
 export const membersText = (v: V, n: number) => (n === 0 ? v.member0 : n === 1 ? v.member1 : fill(v.members, { n }));
 export const openGamesText = (v: V, n: number) => (n === 0 ? '' : n === 1 ? v.openGame1 : fill(v.openGames, { n }));
 export const communityLine = (v: V, c: Pick<VenueCommunity, 'members' | 'openGames'>) => [membersText(v, c.members), openGamesText(v, c.openGames)].filter(Boolean).join(' · ');
 
 /** Booking, calling, navigating, and (inside the community) proposing a game, which is a different thing from booking. */
 export function VenueActions({ venue, onPropose }: { venue: Venue; onPropose?: () => void }) {
-  const { x, locale } = useApp();
+  const { x, locale } = useI18n();
   const v = x.venue;
   const { row } = useDir();
   const insets = useSafeAreaInsets();
@@ -57,7 +57,7 @@ export function VenueActions({ venue, onPropose }: { venue: Venue; onPropose?: (
 
 /** "פרטי המתחם": only what somebody verified, each with who it came from and when it was last checked. */
 export function VenueDetails({ venue }: { venue: Venue }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const v = x.venue;
   const { row } = useDir();
   const meta = (...keys: VenueDetailKey[]) => {
@@ -92,7 +92,7 @@ export function VenueDetails({ venue }: { venue: Venue }) {
 
 /** "דווחו על פרט שגוי": which detail, and a note. */
 export function VenueReport({ venueId }: { venueId: string }) {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const v = x.venue;
   const [open, setOpen] = useState(false);
   const [field, setField] = useState<VenueReportField | null>(null);

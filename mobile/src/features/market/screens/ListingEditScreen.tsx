@@ -6,11 +6,13 @@ import { View } from 'react-native';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ANGLES, CATALOG, CONDITIONS, SHAPES, type Angle } from '@/features/market/logic/rackets';
-import { ApiError, errorText, fill, media, useApp } from '@/lib/app';
 import { pickPhoto, toJpeg } from '@/core/media/photos';
 import { Btn, C, Section, Chip, Col, Field, H2, Loading, Notice, R, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { marketApi, type Condition, type Listing, type ListingIn, type Shape } from '@/features/market';
+import { ApiError } from '@/core/http/ApiError';
+import { errorText, fill, useI18n } from '@/core/i18n';
+import { mediaSource } from '@/core/services';
 
 interface Form { brand: string; model: string; shape: Shape | null; price: string; description: string; condition: Condition | null; damage: 'none_known' | 'has' | null; damageNote: string; matchesKind: 'exact' | 'approx' | 'unknown' | null; matchesN: string }
 const EMPTY: Form = { brand: '', model: '', shape: null, price: '', description: '', condition: null, damage: null, damageNote: '', matchesKind: null, matchesN: '' };
@@ -22,7 +24,7 @@ interface Slot { local?: string; progress?: number; error?: string }
 
 export default function Edit() {
   const params = useLocalSearchParams<{ id: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const m = x.market;
   const { row } = useDir();
   const [id, setId] = useState<string | null>(params.id === 'new' ? null : params.id);
@@ -129,7 +131,7 @@ export default function Edit() {
         <Small>{m.photosLede}</Small>
         {ANGLES.map((a) => {
           const s = slots[a];
-          const src = s?.local ? { uri: s.local } : media(l?.photos[a]);
+          const src = s?.local ? { uri: s.local } : mediaSource(l?.photos[a]);
           const uploading = s?.progress !== undefined;
           return (
             <View key={a} testID={`slot-${a}`} style={{ flexDirection: row, gap: 12, paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.line }}>

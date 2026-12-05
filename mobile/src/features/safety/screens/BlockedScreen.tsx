@@ -2,13 +2,13 @@
 import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Section, Empty, Loading, Notice, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { safetyApi } from '@/features/safety';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function Blocked() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const s = x.settings;
   const { row } = useDir();
   const [list, setList] = useState<{ username: string; name: string }[] | null>(null);

@@ -7,10 +7,11 @@ import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { clock } from '@/legacy/client/i18n';
-import { media, useApp } from '@/lib/app';
 import { Btn, C, H2, Row, Small, Txt } from '@/ui/kit';
 import { Tag } from '@/features/profile/components/profileParts';
 import { reelsApi, type MyReel } from '@/features/reels';
+import { mediaSource } from '@/core/services';
+import { useI18n } from '@/core/i18n';
 
 function Video({ uri, headers }: { uri: string; headers?: Record<string, string> }) {
   const player = useVideoPlayer(headers ? { uri, headers } : { uri }, (p) => { p.play(); });
@@ -25,13 +26,13 @@ export function ReelPlayer({ id, videoUrl, posterUrl, duration, label, width = 2
   const kept = useRef({ id, videoUrl, posterUrl });
   const [playing, setPlaying] = useState<string | null>(null);
   if (kept.current.id !== id) kept.current = { id, videoUrl, posterUrl };
-  const src = media(kept.current.videoUrl);
+  const src = mediaSource(kept.current.videoUrl);
   const on = playing === id && !!src;
   return (
     <View style={{ width, maxWidth: '100%', aspectRatio: 9 / 16, alignSelf: 'center', borderRadius: 12, overflow: 'hidden', backgroundColor: C.black }}>
       {on && src ? <Video key={id} uri={src.uri} headers={Platform.OS === 'web' ? undefined : src.headers} /> : (
         <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={() => setPlaying(id)} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} testID="reel-play">
-          <Image source={media(kept.current.posterUrl)} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />
+          <Image source={mediaSource(kept.current.posterUrl)} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" />
           <View style={{ width: 60, height: 60, borderRadius: 30, backgroundColor: C.scrim, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="play" size={28} color={C.onMedia} style={{ marginLeft: 4 }} />
           </View>
@@ -44,7 +45,7 @@ export function ReelPlayer({ id, videoUrl, posterUrl, duration, label, width = 2
 
 /** My profile: nothing yet and the way to create one, or what is published, where the draft stands, and the way into the editor. */
 export function MyReelSection() {
-  const { x } = useApp();
+  const { x } = useI18n();
   const r = x.reel;
   const [reel, setReel] = useState<MyReel | null | undefined>(undefined);
   useFocusEffect(useCallback(() => {

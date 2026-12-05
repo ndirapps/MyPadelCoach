@@ -2,12 +2,13 @@
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Section, Empty, Loading, Notice, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { profileApi, type FollowRequest } from '@/features/profile';
+import { errorText, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 export default function Requests() {
-  const { t, x, refresh } = useApp();
+  const { t, x } = useI18n(); const { refresh } = useSession();
   const s = x.settings;
   const { row } = useDir();
   const [list, setList] = useState<FollowRequest[] | null>(null);

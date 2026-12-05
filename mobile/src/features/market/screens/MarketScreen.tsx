@@ -3,14 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 import { SHAPES } from '@/features/market/logic/rackets';
-import { errorText, useApp } from '@/lib/app';
 import { Btn, C, Chip, Empty, Field, H1, Loading, Notice, Row, Screen, Small, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
 import { ListingCard } from '@/features/market/components/market';
 import { marketApi, type Listing, type Shape } from '@/features/market';
+import { errorText, useI18n } from '@/core/i18n';
 
 export default function Market() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const m = x.market;
   const { row } = useDir();
   const { width } = useWindowDimensions();

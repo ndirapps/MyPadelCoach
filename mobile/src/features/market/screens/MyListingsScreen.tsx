@@ -2,13 +2,13 @@
 import { useCallback, useState } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, Empty, H2, Loading, Notice, Screen, useDir } from '@/ui/kit';
 import { ListingCard } from '@/features/market/components/market';
 import { marketApi, type Listing } from '@/features/market';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 export default function Mine() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const m = x.market;
   const { row } = useDir();
   const { width } = useWindowDimensions();

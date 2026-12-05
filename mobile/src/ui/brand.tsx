@@ -2,16 +2,16 @@
 // text, in the two tones of brand/wordmark.svg: "Volley" in charcoal, "Alley" in the accent.
 import { Text, View } from 'react-native';
 import { Image } from 'expo-image';
-import { BRAND } from '../lib/app';
 import { C, Txt } from './kit';
+import { config } from '@/core/config';
 
 export const Emblem = ({ size = 72 }: { size?: number }) => (
-  <Image source={require('../../assets/emblem.png')} style={{ width: size, height: size }} contentFit="contain" accessibilityLabel={BRAND} />
+  <Image source={require('../../assets/emblem.png')} style={{ width: size, height: size }} contentFit="contain" accessibilityLabel={config.brand} />
 );
 
 /** The name as lettering. Always left-to-right, also inside a Hebrew screen. */
 export const BrandName = ({ size = 22, center }: { size?: number; center?: boolean }) => (
-  <Txt ltr size={size} weight="800" center={center} accessibilityLabel={BRAND} style={{ color: C.ink, letterSpacing: -0.02 * size }}>
+  <Txt ltr size={size} weight="800" center={center} accessibilityLabel={config.brand} style={{ color: C.ink, letterSpacing: -0.02 * size }}>
     Volley<Text style={{ color: C.accent }}>Alley</Text>
   </Txt>
 );

@@ -2,16 +2,18 @@
 import { useCallback, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { ApiError, fill, useApp } from '@/lib/app';
 import { Btn, C, Chip, Empty, H1, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
 import { clock, Pill, stateTone, videoState, type Group } from '@/features/coach/components/coachParts';
 import { coachApi, type VideoListItem } from '@/features/coach';
+import { ApiError } from '@/core/http/ApiError';
+import { fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 const BUSY = ['uploaded', 'processing', 'analyzing'];
 
 export default function Coach() {
-  const { t, x, locale, who } = useApp();
+  const { t, x, locale } = useI18n(); const { who } = useSession();
   const co = x.coach;
   const { row } = useDir();
   const [videos, setVideos] = useState<VideoListItem[] | null>(null);

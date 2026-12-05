@@ -10,7 +10,8 @@ import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { media, useApp } from '../lib/app';
+import { mediaSource } from '@/core/services';
+import { useI18n } from '@/core/i18n';
 
 /**
  * The palette. Light and calm: warm paper, white surfaces for discrete objects, charcoal text and one accent (deep
@@ -28,7 +29,7 @@ export const R = 12;
 export const TAB_H = 64;
 
 export const useDir = () => {
-  const { rtl } = useApp();
+  const { rtl } = useI18n();
   const flip = rtl !== !!I18nManager.isRTL; // react-native-web has no isRTL field
   return { rtl, row: (flip ? 'row-reverse' : 'row') as 'row' | 'row-reverse', align: (rtl ? 'right' : 'left') as 'right' | 'left', start: (flip ? 'flex-end' : 'flex-start') as 'flex-end' | 'flex-start', end: (flip ? 'flex-start' : 'flex-end') as 'flex-end' | 'flex-start' };
 };
@@ -126,7 +127,7 @@ export const Empty = ({ children }: { children: ReactNode }) => <View style={{ p
 export const Divider = () => <View style={{ height: 1, backgroundColor: C.line }} />;
 
 export function Avatar({ url, name, size = 36 }: { url: string | null | undefined; name: string | null | undefined; size?: number }) {
-  const src = media(url);
+  const src = mediaSource(url);
   const letter = (name ?? '?').trim().charAt(0).toUpperCase() || '?';
   return (
     <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: C.accentSoft, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
@@ -139,7 +140,7 @@ export function Avatar({ url, name, size = 36 }: { url: string | null | undefine
 export function Header({ title, right, onBack }: { title: string; right?: ReactNode; onBack?: () => void }) {
   const { rtl, row } = useDir();
   const insets = useSafeAreaInsets();
-  const { t } = useApp();
+  const { t } = useI18n();
   return (
     <View style={[s.header, { paddingTop: insets.top + 6, flexDirection: row }]}>
       <IconBtn name={rtl ? 'chevron-forward' : 'chevron-back'} label={t.back} onPress={onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))} />

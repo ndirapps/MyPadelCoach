@@ -6,12 +6,13 @@ import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ANGLES, type Angle } from '@/features/market/logic/rackets';
-import { fill, media, useApp } from '@/lib/app';
 import { C, IconBtn, R, Row, Small, Txt } from '@/ui/kit';
 import type { Listing } from '@/features/market';
+import { fill, useI18n } from '@/core/i18n';
+import { mediaSource } from '@/core/services';
 
 export function PhotoStrip({ listing, width, name, onOpen }: { listing: Listing; width: number; name: string; onOpen: (a: Angle) => void }) {
-  const { x, rtl } = useApp();
+  const { x, rtl } = useI18n();
   const m = x.market;
   const [i, setI] = useState(0);
   const ref = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -24,7 +25,7 @@ export function PhotoStrip({ listing, width, name, onOpen }: { listing: Listing;
       <ScrollView ref={ref} horizontal pagingEnabled showsHorizontalScrollIndicator={false} onScroll={onScroll} scrollEventThrottle={32} accessibilityLabel={m.gallery}
         contentOffset={rtl ? { x: width * (ANGLES.length - 1), y: 0 } : undefined} style={{ width, borderRadius: R, backgroundColor: C.black }}>
         {order.map((a) => {
-          const src = media(listing.photos[a]);
+          const src = mediaSource(listing.photos[a]);
           return (
             <Pressable key={a} disabled={!src} accessibilityRole="imagebutton" accessibilityLabel={fill(m.openZoom, { angle: m.angles[a] })} onPress={() => onOpen(a)} style={{ width, height: width, alignItems: 'center', justifyContent: 'center' }}>
               {src ? <Image source={src} style={{ width, height: width }} contentFit="contain" transition={120} accessibilityLabel={fill(m.photoAlt, { angle: m.angles[a], name })} /> : <Small tone="onMedia">{`${m.angles[a]}: ${m.photoMissing}`}</Small>}
@@ -42,7 +43,7 @@ export function PhotoStrip({ listing, width, name, onOpen }: { listing: Listing;
 }
 
 export function ZoomModal({ listing, name, at, onClose }: { listing: Listing; name: string; at: Angle | null; onClose: () => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const m = x.market;
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
@@ -68,7 +69,7 @@ export function ZoomModal({ listing, name, at, onClose }: { listing: Listing; na
           {have.map((a) => (
             // each photo zooms inside its own scroll view: pinch, or double tap, then drag
             <ScrollView key={a} style={{ width, height: h }} contentContainerStyle={{ width, height: h, alignItems: 'center', justifyContent: 'center' }} maximumZoomScale={5} minimumZoomScale={1} bouncesZoom centerContent showsHorizontalScrollIndicator={false} showsVerticalScrollIndicator={false}>
-              <Image source={media(listing.photos[a])} style={{ width, height: h }} contentFit="contain" accessibilityLabel={fill(m.photoAlt, { angle: m.angles[a], name })} testID={`zoom-${a}`} />
+              <Image source={mediaSource(listing.photos[a])} style={{ width, height: h }} contentFit="contain" accessibilityLabel={fill(m.photoAlt, { angle: m.angles[a], name })} testID={`zoom-${a}`} />
             </ScrollView>
           ))}
         </ScrollView>

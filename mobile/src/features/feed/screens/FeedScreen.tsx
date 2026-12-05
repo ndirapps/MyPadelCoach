@@ -4,15 +4,15 @@ import { Pressable, Share, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Chip, Empty, H1, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
 import { Clip, LikeBtn, PostHeader, ReportBox, ShareSheet, postLink } from '@/features/feed/components/feedPost';
 import { confirm } from '@/ui/confirm';
 import { feedApi, type Post } from '@/features/feed';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 function PostCard({ post, playing, onPlay, onChange, onShare, onGone }: { post: Post; playing: boolean; onPlay: () => void; onChange: (p: Post) => void; onShare: () => void; onGone: () => void }) {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const { row } = useDir();
   const [reporting, setReporting] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -49,7 +49,7 @@ function PostCard({ post, playing, onPlay, onChange, onShare, onGone }: { post: 
 }
 
 export default function Feed() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const [tab, setTab] = useState<'all' | 'mine'>('all');
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [next, setNext] = useState<string | null>(null);

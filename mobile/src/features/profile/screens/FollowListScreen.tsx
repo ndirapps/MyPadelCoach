@@ -2,14 +2,16 @@
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { ApiError, errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Section, Chip, Empty, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { profileApi, type ListedUser } from '@/features/profile';
+import { ApiError } from '@/core/http/ApiError';
+import { errorText, fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 export default function UserList() {
   const p = useLocalSearchParams<{ username: string; kind?: string }>();
-  const { who, t, x, refresh } = useApp();
+  const { t, x } = useI18n(); const { who, refresh } = useSession();
   const s = x.social;
   const { row } = useDir();
   const [kind, setKind] = useState<'followers' | 'following'>(p.kind === 'following' ? 'following' : 'followers');

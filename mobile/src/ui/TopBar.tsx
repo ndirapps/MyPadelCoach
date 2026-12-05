@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { fill, useApp } from '../lib/app';
 import { Avatar, C } from './kit';
 import { Wordmark } from './brand';
+import { fill, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 export function TopBar({ actions }: { actions?: ReactNode }) {
   const insets = useSafeAreaInsets();
-  const { who, x } = useApp();
+  const { x } = useI18n(); const { who } = useSession();
   if (who.state !== 'verified') return null;
   const n = who.social.requests;
   const name = who.displayName ?? who.username ?? '';

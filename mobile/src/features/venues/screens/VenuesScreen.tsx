@@ -3,15 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { errorText, useApp } from '@/lib/app';
 import { Btn, C, Chip, Count, Section, Empty, Field, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { VenueMark, communityLine } from '@/features/venues/components/venue';
 import { venuesApi, type Court, type VenueListItem } from '@/features/venues';
+import { errorText, useI18n } from '@/core/i18n';
 
 interface Found { venues: VenueListItem[]; cities: { city: string; n: number }[]; suggested: Court[] }
 
 export default function Venues() {
-  const { t, x } = useApp();
+  const { t, x } = useI18n();
   const v = x.venue;
   const { row } = useDir();
   const [q, setQ] = useState('');

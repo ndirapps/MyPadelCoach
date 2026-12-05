@@ -2,16 +2,17 @@
 import { useEffect, useState } from 'react';
 import { Switch, View } from 'react-native';
 import { router } from 'expo-router';
-import { errorText, useApp } from '@/lib/app';
 import { pickPhoto, toJpeg } from '@/core/media/photos';
 import { Avatar, Btn, C, Section, Chip, Field, H2, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { LevelBadge } from '@/features/profile/components/profileParts';
 import { profileApi } from '@/features/profile';
 import { venuesApi, type Court } from '@/features/venues';
+import { errorText, useI18n } from '@/core/i18n';
+import { useSession } from '@/features/auth/session';
 
 function CourtPicker({ value, onChange }: { value: Court[]; onChange: (c: Court[]) => void }) {
-  const { x } = useApp();
+  const { x } = useI18n();
   const pr = x.profile;
   const [q, setQ] = useState('');
   const [found, setFound] = useState<Court[]>([]);
@@ -47,7 +48,7 @@ function CourtPicker({ value, onChange }: { value: Court[]; onChange: (c: Court[
 }
 
 export default function EditProfile() {
-  const { who, refresh, t, x, locale } = useApp();
+  const { t, x, locale } = useI18n(); const { who, refresh } = useSession();
   const pr = x.profile, s = x.social;
   const { row } = useDir();
   const me = who.state === 'verified' ? who : null;

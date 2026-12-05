@@ -3,7 +3,6 @@
 import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { errorText, fill, useApp } from '@/lib/app';
 import { LOCAL } from '@/core/i18n/appStrings';
 import { Avatar, Btn, Section, Chip, Field, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
@@ -12,13 +11,14 @@ import { convTitle } from '@/features/chat/screens/ChatListScreen';
 import { chatApi, type ConvInfo } from '@/features/chat';
 import { safetyApi, type ReportReason } from '@/features/safety';
 import { venuesApi } from '@/features/venues';
+import { errorText, fill, useI18n } from '@/core/i18n';
 
 const REASONS: ReportReason[] = ['abuse', 'spam', 'privacy', 'other'];
 const names = (s: string) => s.split(/[\s,]+/).map((v) => v.replace(/^@/, '')).filter(Boolean);
 
 export default function ChatInfo() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t, x, locale } = useApp();
+  const { t, x, locale } = useI18n();
   const ch = x.chat;
   const { row } = useDir();
   const [info, setInfo] = useState<ConvInfo | null>(null);
