@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { ANGLES, type Angle } from '@/features/market/logic/rackets';
 import { useApp } from '@/lib/app';
-import { dataUrl } from '@/lib/photo';
+import { dataUrl } from '@/core/media/photos';
 import { C } from '@/ui/kit';
 import type { Listing } from '@/features/market';
 

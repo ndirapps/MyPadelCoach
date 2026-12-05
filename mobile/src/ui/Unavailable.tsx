@@ -2,7 +2,7 @@
 import { View } from 'react-native';
 import { router } from 'expo-router';
 import { useApp } from '../lib/app';
-import { LOCAL } from '../lib/strings';
+import { LOCAL } from '@/core/i18n/appStrings';
 import { Btn, H1, Screen, Txt } from './kit';
 
 export function Unavailable() {

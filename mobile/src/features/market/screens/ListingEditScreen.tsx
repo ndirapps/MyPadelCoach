@@ -7,7 +7,7 @@ import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { ANGLES, CATALOG, CONDITIONS, SHAPES, type Angle } from '@/features/market/logic/rackets';
 import { ApiError, errorText, fill, media, useApp } from '@/lib/app';
-import { pickPhoto, toJpeg } from '@/lib/photo';
+import { pickPhoto, toJpeg } from '@/core/media/photos';
 import { Btn, C, Section, Chip, Col, Field, H2, Loading, Notice, R, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { marketApi, type Condition, type Listing, type ListingIn, type Shape } from '@/features/market';

@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { israelToUtc, utcToIsrael } from '@/legacy/shared/time';
+import { israelToUtc, utcToIsrael } from '@/core/i18n/israelTime';
 import { GAME_LEVELS } from '@/features/venues/logic/venue';
 import { errorText, fill, useApp } from '@/lib/app';
-import { LOCAL } from '@/lib/strings';
+import { LOCAL } from '@/core/i18n/appStrings';
 import { Btn, C, Section, Chip, Field, Notice, Row, Screen, Txt } from '@/ui/kit';
 import { chatApi } from '@/features/chat';
 import { venuesApi, type Court } from '@/features/venues';

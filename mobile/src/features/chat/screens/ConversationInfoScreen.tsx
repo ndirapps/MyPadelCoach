@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { errorText, fill, useApp } from '@/lib/app';
-import { LOCAL } from '@/lib/strings';
+import { LOCAL } from '@/core/i18n/appStrings';
 import { Avatar, Btn, Section, Chip, Field, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { membersText } from '@/features/venues/components/venue';

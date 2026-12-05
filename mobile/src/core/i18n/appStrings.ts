@@ -1,6 +1,6 @@
-// The few strings only the native app needs. Everything else comes from the website's dictionaries
-// (web/src/client/strings*.ts, read through `useApp().x`).
-import type { Locale } from './app';
+// The few strings only the native app needs. Everything else is in the dictionaries (legacy/client/strings*.ts,
+// read through useI18n().x), which are split per feature in phase 5.
+import type { Locale } from './dictionaries';
 
 const he = {
   unavailable: {

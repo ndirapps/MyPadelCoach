@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Switch, View } from 'react-native';
 import { router } from 'expo-router';
 import { errorText, useApp } from '@/lib/app';
-import { pickPhoto, toJpeg } from '@/lib/photo';
+import { pickPhoto, toJpeg } from '@/core/media/photos';
 import { Avatar, Btn, C, Section, Chip, Field, H2, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { LevelBadge } from '@/features/profile/components/profileParts';
