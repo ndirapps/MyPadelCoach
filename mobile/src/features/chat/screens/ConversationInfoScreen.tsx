@@ -6,7 +6,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { errorText, fill, useApp } from '@/lib/app';
 import { LOCAL } from '@/lib/strings';
 import { Avatar, Btn, Section, Chip, Field, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
-import { confirm } from '@/ui/market';
+import { confirm } from '@/ui/confirm';
 import { membersText } from '@/features/venues/components/venue';
 import { convTitle } from '@/features/chat/screens/ChatListScreen';
 import { chatApi, type ConvInfo } from '@/features/chat';

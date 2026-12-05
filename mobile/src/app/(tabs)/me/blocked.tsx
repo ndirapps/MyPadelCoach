@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { errorText, fill, useApp } from '../../../lib/app';
 import { Avatar, Btn, C, Section, Empty, Loading, Notice, Screen, Small, Txt, useDir } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { safetyApi } from '@/features/safety';
 
 export default function Blocked() {

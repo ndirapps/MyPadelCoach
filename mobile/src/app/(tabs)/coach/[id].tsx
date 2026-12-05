@@ -4,7 +4,7 @@ import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ApiError, fill, useApp } from '../../../lib/app';
 import { Btn, Card, H2, IconBtn, Loading, Notice, Screen, Small, Txt } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { Bar } from '../../../ui/coachParts';
 import { IdentityPicker } from '../../../ui/coachIdentity';
 import { ReportView } from '../../../ui/coachReport';

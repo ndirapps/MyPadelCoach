@@ -1,19 +1,14 @@
 // Shared pieces of the marketplace screens.
-import { Alert, Platform, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { fill, media, useApp } from '../lib/app';
-import { C, R, Row, Small, Txt } from './kit';
+import { fill, media, useApp } from '@/lib/app';
+import { C, R, Row, Small, Txt } from '@/ui/kit';
 import type { Listing } from '@/features/market';
 
 export const listingName = (l: Pick<Listing, 'brand' | 'model'>, untitled: string) => `${l.brand} ${l.model}`.trim() || untitled;
 export const price = (n: number | null, none: string) => (n === null ? none : `₪${n.toLocaleString('en-US')}`);
 
-/** Ask before something that cannot be undone. Resolves true when the member agrees. */
-export function confirm(title: string, body: string, yes: string, no: string, danger = false): Promise<boolean> {
-  if (Platform.OS === 'web') return Promise.resolve(globalThis.confirm(`${title}\n\n${body}`));
-  return new Promise((ok) => Alert.alert(title, body, [{ text: no, style: 'cancel', onPress: () => ok(false) }, { text: yes, style: danger ? 'destructive' : 'default', onPress: () => ok(true) }], { cancelable: true, onDismiss: () => ok(false) }));
-}
 
 export function StatusTag({ status }: { status: Listing['status'] }) {
   const { x } = useApp();

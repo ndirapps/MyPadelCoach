@@ -5,7 +5,7 @@ import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { errorText, SERVER, useApp } from '../../../lib/app';
 import { Btn, C, Chip, Notice, Row, Screen, Small, Txt, useDir } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { Group, LinkRow } from '../../../ui/profileParts';
 import { profileApi, type LegalDoc } from '@/features/profile';
 

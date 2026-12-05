@@ -11,7 +11,7 @@ import { STEP, editProblem, fromOffer, isUncertain, moveSeg, offers, stamp, tota
 import { LOCAL } from '../../../lib/strings';
 import { Cancelled, REEL_MAX_BYTES, cancel, canceller, pickVideo, uploadReelSource, validateVideo, type Canceller } from '../../../lib/videoUpload';
 import { Btn, C, Card, Chip, H2, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { Tag } from '../../../ui/profileParts';
 import { ReelPlayer } from '../../../ui/reel';
 import { reelsApi, type MyReel, type ReelSeg, type ReelVideo } from '@/features/reels';

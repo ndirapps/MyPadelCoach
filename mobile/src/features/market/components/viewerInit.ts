@@ -1,10 +1,10 @@
 // What both forms of the 360° view (native web view, browser preview) share: the props, and the data handed to the page.
 import { useEffect, useMemo, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
-import { ANGLES, type Angle } from '@/legacy/shared/rackets';
-import { useApp } from '../lib/app';
-import { dataUrl } from '../lib/photo';
-import { C } from './kit';
+import { ANGLES, type Angle } from '@/features/market/logic/rackets';
+import { useApp } from '@/lib/app';
+import { dataUrl } from '@/lib/photo';
+import { C } from '@/ui/kit';
 import type { Listing } from '@/features/market';
 
 // The bundled page is built by the website (web/scripts/build-viewer-embed.mjs) with its own colours. The app lays its

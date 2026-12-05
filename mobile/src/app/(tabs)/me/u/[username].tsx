@@ -3,7 +3,7 @@ import { useCallback, useState } from 'react';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ApiError, errorText, fill, useApp } from '../../../../lib/app';
 import { Btn, Card, Chip, Field, IconBtn, Loading, Notice, Row, Screen, Small, Txt } from '../../../../ui/kit';
-import { confirm } from '../../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { Counts, Details, ProfileHead, Tag } from '../../../../ui/profileParts';
 import { UserPosts } from '@/features/feed/components/profilePosts';
 import { ReelPlayer } from '../../../../ui/reel';

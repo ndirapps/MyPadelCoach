@@ -1,5 +1,5 @@
 // Second-hand racket listings.
-import type { Angle } from '@/legacy/shared/rackets';
+import type { Angle } from '@/features/market/logic/rackets';
 
 export type { Angle };
 export type Shape = 'round' | 'teardrop' | 'diamond' | 'unknown';

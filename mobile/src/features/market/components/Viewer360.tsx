@@ -5,9 +5,9 @@
 import { useEffect, useRef, useState, type ComponentType, type Ref } from 'react';
 import { View } from 'react-native';
 import { WebView, type WebViewMessageEvent, type WebViewProps } from 'react-native-webview';
-import type { Angle } from '@/legacy/shared/rackets';
-import { VIEWER_HTML } from '../generated/viewerHtml';
-import { themedViewer, useViewerInit, type Viewer360Props } from './viewerInit';
+import type { Angle } from '@/features/market/logic/rackets';
+import { VIEWER_HTML } from '@/generated/viewerHtml';
+import { themedViewer, useViewerInit, type Viewer360Props } from '@/features/market/components/viewerInit';
 
 const HTML = themedViewer(VIEWER_HTML);
 

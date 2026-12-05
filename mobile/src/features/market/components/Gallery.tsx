@@ -5,9 +5,9 @@ import { Modal, Pressable, ScrollView, View, useWindowDimensions, type NativeScr
 import { Image } from 'expo-image';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ANGLES, type Angle } from '@/legacy/shared/rackets';
-import { fill, media, useApp } from '../lib/app';
-import { C, IconBtn, R, Row, Small, Txt } from './kit';
+import { ANGLES, type Angle } from '@/features/market/logic/rackets';
+import { fill, media, useApp } from '@/lib/app';
+import { C, IconBtn, R, Row, Small, Txt } from '@/ui/kit';
 import type { Listing } from '@/features/market';
 
 export function PhotoStrip({ listing, width, name, onOpen }: { listing: Listing; width: number; name: string; onOpen: (a: Angle) => void }) {

@@ -8,7 +8,7 @@ import type { VideoPlayer } from 'expo-video';
 import { ApiError, errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Card, Field, H2, IconBtn, Loading, Notice, Row, Screen, Section, Small, Txt, useDir } from '@/ui/kit';
 import { Clip, LikeBtn, PostHeader, ReportBox, ShareSheet, clock, postLink } from '@/features/feed/components/feedPost';
-import { confirm } from '@/ui/market';
+import { confirm } from '@/ui/confirm';
 import { feedApi, type Comment, type Post } from '@/features/feed';
 
 export default function PostScreen() {

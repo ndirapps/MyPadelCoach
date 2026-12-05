@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { ApiError, errorText, fill, useApp } from '../../../lib/app';
 import { Avatar, Btn, C, Section, Chip, Empty, Loading, Notice, Row, Screen, Small, Txt, useDir } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { profileApi, type ListedUser } from '@/features/profile';
 
 export default function UserList() {

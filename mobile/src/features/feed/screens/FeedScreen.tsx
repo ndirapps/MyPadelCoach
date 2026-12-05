@@ -8,7 +8,7 @@ import { errorText, fill, useApp } from '@/lib/app';
 import { Btn, C, Chip, Empty, H1, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
 import { Clip, LikeBtn, PostHeader, ReportBox, ShareSheet, postLink } from '@/features/feed/components/feedPost';
-import { confirm } from '@/ui/market';
+import { confirm } from '@/ui/confirm';
 import { feedApi, type Post } from '@/features/feed';
 
 function PostCard({ post, playing, onPlay, onChange, onShare, onGone }: { post: Post; playing: boolean; onPlay: () => void; onChange: (p: Post) => void; onShare: () => void; onGone: () => void }) {

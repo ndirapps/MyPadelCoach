@@ -5,7 +5,7 @@ import { router } from 'expo-router';
 import { errorText, useApp } from '../../../lib/app';
 import { pickPhoto, toJpeg } from '../../../lib/photo';
 import { Avatar, Btn, C, Section, Chip, Field, H2, Notice, Row, Screen, Small, Txt, useDir } from '../../../ui/kit';
-import { confirm } from '../../../ui/market';
+import { confirm } from '@/ui/confirm';
 import { LevelBadge } from '../../../ui/profileParts';
 import { profileApi } from '@/features/profile';
 import { venuesApi, type Court } from '@/features/venues';
