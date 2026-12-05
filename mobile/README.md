@@ -1,6 +1,6 @@
 # VolleyAlley (native app)
 
-Expo SDK 58 / React Native app for iPhone first, Android compatible. It talks to the existing Cloudflare Worker
+Expo SDK 58 / React Native app for iPhone and Android. It talks to the existing Cloudflare Worker
 (`my-padel-coach`); nothing in the Worker or the website changes for it.
 
 ## Layout
@@ -41,16 +41,40 @@ Nothing in `mobile/` imports from outside it. App code imports through the `@/` 
     npm install
     npm run typecheck
     npm test                      # core, viewer and rules tests (Node)
-    npx expo start                # needs a development build or Expo Go on a phone
+    npm run lint
+    npx expo start                # the app opens in our development build (not Expo Go)
     npx expo export -p web && node scripts/preview.mjs   # browser preview on http://127.0.0.1:5210, proxied to production
 
-The browser preview is a functional check only. It is not an iPhone test.
+The browser preview is a functional check only. It is not a phone test.
 
-## iOS build
+## Development build
 
-`eas.json` has `simulator`, `preview` (internal distribution) and `production` (TestFlight) profiles.
-Before the first build somebody with the accounts has to:
+The app runs as a development build: our own app with the development client inside, which loads the code from
+`npx expo start`. A new build is needed only when native code or `app.json` changes; everyday changes reload at once.
+The identifier is temporary (`com.nakamasoftware.dev`) until the product name is final. The Expo project is
+`@nakama-software/vibora`.
 
-1. `npx eas-cli login`, then `npx eas-cli init` in this folder (creates the Expo project and writes its id into `app.json`).
-2. Confirm the bundle identifier. `app.json` proposes `com.naorl98.vibora`; check App Store Connect for an existing identifier or app record first.
-3. `npx eas-cli build -p ios --profile production` (asks for the Apple Developer sign-in), then `npx eas-cli submit -p ios` for TestFlight internal testing. Do not release to the App Store.
+### Android, on a Windows PC
+
+Needs a JDK (17 or newer) and the Android SDK with its licences accepted; Gradle downloads the rest.
+
+    set ANDROID_HOME=C:\Android\sdk
+    npx expo run:android          # builds, installs on the connected phone or emulator, starts the dev server
+
+`android/` is generated (`npx expo prebuild -p android`) and not committed.
+
+Windows path length: one native library fails to compile with "ninja: error: mkdir(...): No such file or directory"
+when the project path is long, because the SDK's CMake 3.22.1 ships ninja 1.10, which cannot use paths over 260
+characters. Fix once per PC: enable long paths in Windows, install a newer CMake with the SDK manager
+(`sdkmanager "cmake;4.1.2"`) and copy its `bin\ninja.exe` over `cmake\3.22.1\bin\ninja.exe` (keep the old one).
+A drive letter made with `subst` does not help. A short project path (for example `C:\dev\app`) avoids it too.
+
+### iPhone
+
+iPhone builds need a Mac, so they run on EAS (`eas.json`): `development` (development build for registered iPhones),
+`simulator`, `preview` (internal distribution) and `production` (TestFlight). The free plan allows 15 iOS builds a month.
+
+    npx eas-cli device:create                        # once per iPhone: registers it for internal builds
+    npx eas-cli build -p ios --profile development   # asks for the Apple Developer sign-in the first time
+
+Install the build from the link EAS prints, then `npx expo start` and open the app.
