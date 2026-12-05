@@ -7,7 +7,7 @@ import { errorText, fill, useApp } from '@/lib/app';
 import { LOCAL } from '@/lib/strings';
 import { Avatar, Btn, Section, Chip, Field, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/market';
-import { membersText } from '@/ui/venue';
+import { membersText } from '@/features/venues/components/venue';
 import { convTitle } from '@/features/chat/screens/ChatListScreen';
 import { chatApi, type ConvInfo } from '@/features/chat';
 import { safetyApi, type ReportReason } from '@/features/safety';

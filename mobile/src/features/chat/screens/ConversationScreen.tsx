@@ -10,7 +10,7 @@ import { errorText, fill, media, useApp } from '@/lib/app';
 import { LOCAL } from '@/lib/strings';
 import { Btn, C, Card, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm, price } from '@/ui/market';
-import { VenueActions, VenueDetails, VenueReport, membersText } from '@/ui/venue';
+import { VenueActions, VenueDetails, VenueReport, membersText } from '@/features/venues/components/venue';
 import { convTitle } from '@/features/chat/screens/ChatListScreen';
 import { chatApi, type ConvInfo, type Game, type Msg } from '@/features/chat';
 import { venuesApi } from '@/features/venues';

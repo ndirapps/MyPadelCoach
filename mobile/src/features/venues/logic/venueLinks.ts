@@ -1,6 +1,6 @@
 // What the quick actions of a venue card open. Links only, built from the details the server stored: nothing here
 // (or anywhere in the app) asks a maps or places service about the venue. Pure, so the Node tests exercise it.
-import { venueNavLinks } from '@/legacy/shared/venue';
+import { venueNavLinks } from '@/features/venues/logic/venue';
 import type { Venue } from '@/features/venues';
 
 export interface BookingAction { kind: 'book' | 'site'; /** tried in this order until one opens */ urls: string[] }

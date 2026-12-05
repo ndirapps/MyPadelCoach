@@ -7,11 +7,11 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Linking from 'expo-linking';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { utcToIsrael } from '@/legacy/shared/time';
-import { formatPhone } from '@/legacy/shared/venue';
-import { errorText, fill, useApp } from '../lib/app';
-import { LOCAL } from '../lib/strings';
-import { bookingAction, navOptions, openFirst } from '../lib/venueLinks';
-import { Btn, C, Chip, Field, Section, IconBtn, Notice, Row, Small, Txt, useDir } from './kit';
+import { formatPhone } from '@/features/venues/logic/venue';
+import { errorText, fill, useApp } from '@/lib/app';
+import { LOCAL } from '@/lib/strings';
+import { bookingAction, navOptions, openFirst } from '@/features/venues/logic/venueLinks';
+import { Btn, C, Chip, Field, Section, IconBtn, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
 import { venuesApi, type Venue, type VenueCommunity, type VenueDetailKey, type VenueReportField } from '@/features/venues';
 
 const REPORT_FIELDS: VenueReportField[] = ['phone', 'address', 'booking', 'website', 'closed', 'other'];

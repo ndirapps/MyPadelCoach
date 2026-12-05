@@ -7,7 +7,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { errorText, fill, useApp } from '@/lib/app';
 import { Avatar, Btn, C, Count, Empty, H1, H2, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { TopBar } from '@/ui/TopBar';
-import { VenueMark } from '@/ui/venue';
+import { VenueMark } from '@/features/venues/components/venue';
 import { chatApi, type ConvItem } from '@/features/chat';
 
 export const convTitle = (c: Pick<ConvItem, 'kind' | 'title' | 'peer'>, deleted: string) => (c.kind === 'group' ? c.title : c.peer?.name ?? c.peer?.username ?? deleted);
