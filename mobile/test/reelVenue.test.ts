@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { ReelSeg, ReelSource } from '../src/features/reels/types';
-import { candidateOf, editProblem, fromOffer, isUncertain, moveSeg, offers, sameEdit, stamp, totalSeconds, trimSeg } from '../src/lib/reelEdit';
+import { candidateOf, editProblem, fromOffer, isUncertain, moveSeg, offers, sameEdit, stamp, totalSeconds, trimSeg } from '../src/features/reels/logic/reelEdit';
 import { bookingAction, navOptions, openFirst } from '../src/features/venues/logic/venueLinks';
 
 const L = { minSeg: 2, maxSeg: 20 };

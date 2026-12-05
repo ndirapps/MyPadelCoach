@@ -6,7 +6,7 @@ import { Btn, Card, Chip, Field, IconBtn, Loading, Notice, Row, Screen, Small, T
 import { confirm } from '@/ui/confirm';
 import { Counts, Details, ProfileHead, Tag } from '@/features/profile/components/profileParts';
 import { UserPosts } from '@/features/feed/components/profilePosts';
-import { ReelPlayer } from '@/ui/reel';
+import { ReelPlayer } from '@/features/reels/components/reel';
 import { config } from '@/core/config';
 import { profileApi, type PublicProfile } from '@/features/profile';
 import { safetyApi, type ReportReason } from '@/features/safety';

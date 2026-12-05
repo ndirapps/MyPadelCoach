@@ -7,8 +7,8 @@ import { Image } from 'expo-image';
 import { router, useFocusEffect } from 'expo-router';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { clock } from '@/legacy/client/i18n';
-import { media, useApp } from '../lib/app';
-import { Btn, C, H2, Row, Small, Txt } from './kit';
+import { media, useApp } from '@/lib/app';
+import { Btn, C, H2, Row, Small, Txt } from '@/ui/kit';
 import { Tag } from '@/features/profile/components/profileParts';
 import { reelsApi, type MyReel } from '@/features/reels';
 

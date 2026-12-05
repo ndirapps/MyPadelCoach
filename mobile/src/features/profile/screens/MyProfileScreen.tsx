@@ -5,7 +5,7 @@ import { fill, useApp } from '@/lib/app';
 import { Btn, IconBtn, Notice, Row, Screen, Small } from '@/ui/kit';
 import { Counts, Details, ProfileHead, Tag } from '@/features/profile/components/profileParts';
 import { UserPosts } from '@/features/feed/components/profilePosts';
-import { MyReelSection } from '@/ui/reel';
+import { MyReelSection } from '@/features/reels/components/reel';
 import { config } from '@/core/config';
 
 export default function MyProfile() {
