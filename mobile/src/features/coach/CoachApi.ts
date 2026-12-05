@@ -1,7 +1,7 @@
 // Video analysis: uploads for analysis, their state and report, player selection, rallies, and sharing an analysis
 // with a partner. Switched off in the app (config.features.coach); kept for when it returns.
 import type { HttpClient } from '@/core/http/HttpClient';
-import type { Identity } from '@/legacy/shared/coach/types';
+import type { Identity } from '@/features/coach/logic/reportTypes';
 import type { CalibrationState, Mode, Selection, ShareItem, VideoDetail, VideoListItem } from './types';
 
 export class CoachApi {

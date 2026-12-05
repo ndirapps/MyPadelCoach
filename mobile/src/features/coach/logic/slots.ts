@@ -1,4 +1,4 @@
-import type { Identity, Role } from '../shared/coach/types';
+import type { Identity, Role } from '@/features/coach/logic/reportTypes';
 import type { Selection, SelectionTrack } from '@/features/coach';
 
 /** Somebody of the filmed court. People on other courts and passers-by are never offered as players. */

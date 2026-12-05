@@ -6,7 +6,7 @@ import { File } from 'expo-file-system';
 import * as ImagePicker from 'expo-image-picker';
 import { uploads } from '@/core/services';
 import { Cancelled, cancel, canceller, type Canceller } from '@/core/upload';
-import { ApiError, kv } from './app';
+import { ApiError, kv } from '@/lib/app';
 import { coachApi, type Mode } from '@/features/coach';
 import { reelsApi } from '@/features/reels';
 

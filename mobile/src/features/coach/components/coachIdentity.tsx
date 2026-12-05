@@ -4,12 +4,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import type { Identity, Role } from '@/legacy/shared/coach/types';
-import { autoTeam, together, type Assign } from '@/legacy/client/teamFill';
-import { identityOfEntries, isCandidate, pickableTracks, playerEntries } from '@/legacy/client/slots';
-import { client, fill, useApp } from '../lib/app';
-import { Btn, C, Card, Chip, H2, Loading, Notice, Row, Small, Txt, useDir } from './kit';
-import { clock } from './coachParts';
+import type { Identity, Role } from '@/features/coach/logic/reportTypes';
+import { autoTeam, together, type Assign } from '@/features/coach/logic/teamFill';
+import { identityOfEntries, isCandidate, pickableTracks, playerEntries } from '@/features/coach/logic/slots';
+import { client, fill, useApp } from '@/lib/app';
+import { Btn, C, Card, Chip, H2, Loading, Notice, Row, Small, Txt, useDir } from '@/ui/kit';
+import { clock } from '@/features/coach/components/coachParts';
 import { coachApi, type Selection, type SelectionTrack } from '@/features/coach';
 
 const ROLES: Role[] = ['me', 'partner', 'opp1', 'opp2'];

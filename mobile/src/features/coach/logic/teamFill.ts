@@ -1,4 +1,4 @@
-import type { Role } from '../shared/coach/types';
+import type { Role } from '@/features/coach/logic/reportTypes';
 
 export type Assign = Record<number, Role | 'none'>;
 type Tr = { id: number; start: number; end: number; n: number; side: string | null; on_court_frac: number; member?: boolean | null };

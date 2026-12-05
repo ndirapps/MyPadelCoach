@@ -1,6 +1,6 @@
 // Video analysis ("המאמן שלי"). Switched off in the app (config.features.coach); kept for when it returns.
-import type { Identity, Report } from '@/legacy/shared/coach/types';
-import type { CalibrationCheck, MarkedPoint } from '@/legacy/shared/court';
+import type { Identity, Report } from '@/features/coach/logic/reportTypes';
+import type { CalibrationCheck, MarkedPoint } from '@/features/coach/logic/court';
 
 export type VideoStatus = 'uploading' | 'uploaded' | 'processing' | 'needs_identity' | 'analyzing' | 'ready' | 'failed';
 export type Mode = 'good' | 'bad' | 'open' | 'points' | 'match';

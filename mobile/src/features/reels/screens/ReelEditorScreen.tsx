@@ -9,7 +9,7 @@ import { REEL } from '@/features/reels/logic/reel';
 import { errorText, fill, useApp } from '@/lib/app';
 import { STEP, editProblem, fromOffer, isUncertain, moveSeg, offers, stamp, totalSeconds, trimSeg, type Offer } from '@/features/reels/logic/reelEdit';
 import { LOCAL } from '@/lib/strings';
-import { Cancelled, REEL_MAX_BYTES, cancel, canceller, pickVideo, uploadReelSource, validateVideo, type Canceller } from '@/lib/videoUpload';
+import { Cancelled, REEL_MAX_BYTES, cancel, canceller, pickVideo, uploadReelSource, validateVideo, type Canceller } from '@/features/coach/logic/videoUpload';
 import { Btn, C, Card, Chip, H2, IconBtn, Loading, Notice, Row, Screen, Small, Txt, useDir } from '@/ui/kit';
 import { confirm } from '@/ui/confirm';
 import { Tag } from '@/features/profile/components/profileParts';
